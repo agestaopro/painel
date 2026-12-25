@@ -319,6 +319,7 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
 .fixa .fim{margin-left:auto}
 #mRel .mbox{max-width:760px}#relVer{width:100%;height:46vh;border:1px solid var(--bd);border-radius:6px;background:#fff;margin-top:12px}.rl{display:grid;gap:4px;margin-bottom:12px;font-size:14px}.rl>b{font-size:13px;color:var(--mut);font-weight:600}.av2{background:#FCF1DA;color:#7A5000;border-radius:6px;padding:10px 12px;margin:0 0 12px;font-size:14px}.env{color:var(--ok)!important}button:disabled{opacity:.5;cursor:default}
 #boxAcoes{scroll-margin-top:76px}@media(max-width:640px){#relVer{height:34vh}.fixa .fim{margin-left:0;flex:1 1 100%}.apj{grid-template-columns:minmax(0,1fr)}}
+.lbox label{width:100%;text-align:left}.sen{position:relative;display:block}.lbox .sen input{padding-right:48px}.lbox .sen button{position:absolute;right:0;top:0;bottom:0;width:46px;min-height:0;padding:0;border:0;background:none;color:var(--mut)}.lbox .sen button:hover{color:var(--azul)}
 </style>
 </head>
 <body>
@@ -327,13 +328,14 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
   <form class="lbox" id="formLogin">
     <img src="logo.svg" alt="A GestãoPro" style="height:54px;margin-bottom:10px" onerror="this.remove()">
     <h2>Acesso restrito</h2>
-    <p class="small">Digite a senha para entrar no painel.</p>
-    <input type="password" id="lSenha" autocomplete="current-password" autocapitalize="off" placeholder="Senha" aria-label="Senha">
+    <label>Seu nome<input id="lNome" autocomplete="name" maxlength="60" placeholder="Nome e sobrenome"></label>
+    <label>Senha<span class="sen"><input type="password" id="lSenha" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" id="lVer" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-olho"/></svg></button></span></label>
     <button class="pri" type="submit">Entrar</button>
     <p class="alerta" id="lErro" aria-live="polite"></p>
+    <p class="small" style="margin:0">Seu nome e o horário ficam registrados no acesso.</p>
   </form>
 </div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-projetos" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="5" rx="1.500"/><rect x="13" y="11" width="8" height="10" rx="1.500"/><rect x="3" y="14" width="8" height="7" rx="1.500"/></symbol><symbol id="i-reuniao" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-acoes" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17"/></symbol><symbol id="i-clientes" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.900.9 3 2.800 3 5.400"/></symbol><symbol id="i-impl" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.500 4L17 12H5"/></symbol><symbol id="i-cfg" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></symbol><symbol id="i-sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-lado" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17v.5"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol><symbol id="i-env" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol><symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol><symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.500V20l-4-2v-4.500z"/></symbol><symbol id="i-tela" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-saude" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-projetos" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="5" rx="1.500"/><rect x="13" y="11" width="8" height="10" rx="1.500"/><rect x="3" y="14" width="8" height="7" rx="1.500"/></symbol><symbol id="i-reuniao" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-acoes" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17"/></symbol><symbol id="i-clientes" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.900.9 3 2.800 3 5.400"/></symbol><symbol id="i-impl" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.500 4L17 12H5"/></symbol><symbol id="i-cfg" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></symbol><symbol id="i-sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-lado" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17v.5"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol><symbol id="i-env" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol><symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-olhox" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM4 20 20 4"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol><symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol><symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.500V20l-4-2v-4.500z"/></symbol><symbol id="i-tela" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-saude" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
 <aside class="lado" id="lado" aria-label="Menu">
   <div class="marca"><img id="logo" class="cheio" alt="A GestãoPro" src="logo-claro.svg"><img class="so" alt="A GestãoPro" src="icone-claro.svg"><div><span id="empresa"></span><span id="titulo"></span></div></div>
   <nav id="abas"><button data-t="projetos" title="Gestão de Projetos" class="on"><svg class="ic" aria-hidden="true"><use href="#i-projetos"/></svg><span>Gestão de Projetos</span></button><button data-t="reuniao" title="Reuniões"><svg class="ic" aria-hidden="true"><use href="#i-reuniao"/></svg><span>Reuniões</span></button><button data-t="acoes" title="Ações"><svg class="ic" aria-hidden="true"><use href="#i-acoes"/></svg><span>Ações</span></button><button data-t="clientes" title="Clientes" id="abaCli"><svg class="ic" aria-hidden="true"><use href="#i-clientes"/></svg><span>Clientes</span></button><button data-t="implantacao" title="Implantação" id="abaImpl" class="oculto"><svg class="ic" aria-hidden="true"><use href="#i-impl"/></svg><span>Implantação</span></button></nav>
@@ -431,6 +433,7 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
       <div class="macoes"><span></span><button class="pri" id="btnSalvarCfg">Salvar empresa</button></div>
     </div>
     <div class="box"><h2>Responsáveis <button class="pri" id="btnNovoResp">+ Novo responsável</button></h2><div id="tabResp"></div></div>
+    <div class="box edit" id="boxAcessos"><h2>Quem acessou o painel</h2><div id="tabAcessos"></div></div>
     <p class="small"><button class="link" id="btnReabrirImpl">Abrir o roteiro de implantação</button></p>
   </section>
 </main>
@@ -568,7 +571,7 @@ const PROJ_ST = ['Planejado','Em andamento','Concluído','Suspenso'];
 const DEMO = !API_URL;
 let DB = {Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]};
 let X = []; // ações enriquecidas
-let senha = '', verTodas = false;
+let senha = '', nomeAcesso = '', entrou = false, verTodas = false;
 const $ = id => document.getElementById(id);
 
 // ---------- utilidades ----------
@@ -639,18 +642,21 @@ function filtrar(lista) {
 
 // ---------- dados ----------
 let nivel = '';
-function mostrarLogin(msg) { $('telaLogin').classList.remove('oculto'); $('lErro').textContent = msg || ''; $('lSenha').value = ''; setTimeout(() => $('lSenha').focus(), 50); }
+function verSenha(v) { $('lSenha').type = v ? 'text' : 'password'; $('lVer').setAttribute('aria-pressed', v); $('lVer').title = v ? 'Ocultar senha' : 'Mostrar senha'; $('lVer').setAttribute('aria-label', $('lVer').title); $('lVer').querySelector('use').setAttribute('href', v ? '#i-olhox' : '#i-olho'); }
+['lNome','lSenha'].forEach(id => $(id).addEventListener('input', () => $('lErro').textContent = ''));
+$('lVer').onclick = () => { verSenha($('lSenha').type === 'password'); $('lSenha').focus(); };
+function mostrarLogin(msg) { $('telaLogin').classList.remove('oculto'); $('lErro').textContent = msg || ''; $('lSenha').value = ''; verSenha(false); $('lNome').value = nomeAcesso; setTimeout(() => $(nomeAcesso ? 'lSenha' : 'lNome').focus(), 50); }
 async function carregar() {
   if (DEMO) {
     try { const s = localStorage.getItem('gpDemo1'); DB = Object.assign({Reunioes:[], Clientes:[]}, s ? JSON.parse(s) : demoDados()); } catch { DB = demoDados(); }
     render(); return;
   }
-  if (!senha) return mostrarLogin();
+  if (!senha || !nomeAcesso) return mostrarLogin();
   $('modo').textContent = 'Carregando…';
   try {
-    let r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op:'ler', senha})}); let j = await r.json();
+    let r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op:'ler', senha, nome: nomeAcesso, entrada: !entrou})}); let j = await r.json();
     if (!j.ok) { if (/senha/i.test(j.erro)) { sair(); return mostrarLogin('Senha incorreta ou alterada.'); } throw new Error(j.erro); }
-    nivel = j.nivel || 'ler';
+    nivel = j.nivel || 'ler'; entrou = true;
     $('telaLogin').classList.add('oculto');
     DB = Object.assign({Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}, j.data); render();
   } catch (e) { toast('Erro ao carregar: ' + e.message); }
@@ -658,12 +664,13 @@ async function carregar() {
 }
 $('formLogin').onsubmit = async ev => {
   ev.preventDefault();
+  const n = $('lNome').value.trim().replace(/\s+/g, ' '); if (n.length < 2) { $('lErro').textContent = 'Digite o seu nome.'; $('lNome').focus(); return; }
   const s = $('lSenha').value.trim(); if (!s) { $('lErro').textContent = 'Digite a senha.'; return; }
   $('lErro').textContent = 'Verificando…';
   try {
     const r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op:'verificar', senha:s})}); const j = await r.json();
     if (!j.ok) { $('lErro').textContent = j.erro === 'Senha incorreta' ? 'Senha incorreta (atenção a maiúsculas e espaços).' : j.erro; return; }
-    senha = s; nivel = j.nivel; try { localStorage.setItem('gpSenha', s); } catch {}
+    senha = s; nivel = j.nivel; nomeAcesso = n; entrou = false; verSenha(false); try { localStorage.setItem('gpSenha', s); localStorage.setItem('gpNome', n); } catch {}
     $('lErro').textContent = ''; carregar();
   } catch (e) { $('lErro').textContent = 'Não foi possível conectar: ' + e.message; }
 };
@@ -695,7 +702,7 @@ const podeEditar = () => DEMO || nivel === 'editar';
 function atualizarModo() {
   $('modo').textContent = DEMO ? 'Modo demonstração' : (nivel === 'editar' ? 'Vê e edita tudo' : 'Somente leitura');
   $('btnLogin').classList.toggle('oculto', DEMO);
-  $('quem').textContent = DEMO ? 'Demonstração' : nivel === 'editar' ? 'Administrador' : nivel ? 'Equipe' : 'Sem acesso';
+  $('quem').textContent = DEMO ? 'Demonstração' : nivel ? nomeAcesso : 'Sem acesso';
   document.querySelectorAll('.edit').forEach(b => b.classList.toggle('oculto', !podeEditar()));
   document.querySelectorAll('.mbox input:not([type=hidden]), .mbox select, .mbox textarea').forEach(el => el.disabled = !podeEditar());
 }
@@ -735,7 +742,7 @@ function render() {
   if (!$('t-implantacao').classList.contains('oculto')) renderImpl();
   const F = filtrar(X);
   renderProjCards(); renderTabela(F); renderCartoes(); renderProjetos(); renderChips(); if (projAtual) renderProjeto(); renderReuniao();
-  renderResp(); renderClientes();
+  renderResp(); renderAcessos(); renderClientes();
   rotular();
   atualizarModo();
 }
@@ -824,6 +831,10 @@ function renderResp() {
     L.map(r => `<tr class="click" data-resp-edit="${esc(r.nome)}"><td>${pessoa(r.nome)}</td><td>${esc(r.email) || '—'}</td><td>${esc(r.area) || '—'}</td>
       <td class="num">${X.filter(a => a.responsavel === r.nome && a.aberta).length}</td></tr>`).join('') + '</table>'
     : '<div class="vazio">Nenhum responsável cadastrado.</div>';
+}
+function renderAcessos() {
+  const L = DB.Acessos;
+  $('tabAcessos').innerHTML = !L ? '<div class="vazio">Atualize o script da planilha para registrar os acessos.</div>' : L.length ? `<table><tr><th>Nome</th><th>Quando</th><th>Acesso</th></tr>${L.map(a => `<tr><td>${pessoa(a.nome)}</td><td>${esc(a.quando)}</td><td>${esc(a.acesso)}</td></tr>`).join('')}</table><p class="small" style="margin:10px 0 0">Últimos ${L.length} registros. A lista completa fica na aba Acessos da planilha.</p>` : '<div class="vazio">Nenhum acesso registrado ainda.</div>';
 }
 function abrirResp(nome) {
   const r = DB.Responsaveis.find(x => x.nome === nome) || {};
@@ -1275,7 +1286,7 @@ function renderChips() {
 // ---------- demonstração ----------
 function demoDados() { return {"Config": [{"chave": "empresa", "valor": "A GestãoPro", "descricao": "Nome exibido no topo do painel"}, {"chave": "titulo", "valor": "Gestão dos Projetos", "descricao": "Subtítulo ao lado do nome"}, {"chave": "logo_url", "valor": "", "descricao": "Link público da imagem do logo"}, {"chave": "hora_email", "valor": "06:00", "descricao": "Horário do e-mail diário"}, {"chave": "link_painel", "valor": "", "descricao": "Endereço do painel, usado nos e-mails"}], "Projetos": [{"id": "P1", "nome": "Projeto exemplo", "gerente": "Ana", "inicio": "", "fim": "", "status": "Em andamento", "cliente": ""}], "Acoes": [{"id": "A1", "acao": "Ação de exemplo", "responsavel": "Ana", "projeto": "Projeto exemplo", "fase": "Definição", "inicio": "", "prazo": "", "contramedida": "", "novo_prazo": "", "status": "Não iniciada", "avanco_fisico": "", "orcamento_previsto": "", "orcamento_realizado": "", "urgencia": "", "depende_de": "", "concluida_em": "", "tipo": "Tarefa", "observacao": ""}], "Responsaveis": [{"nome": "Ana", "email": "", "area": ""}], "Reunioes": [], "Clientes": []}; }
 
-try { senha = DEMO ? '' : (localStorage.getItem('gpSenha') || ''); } catch {}
+try { senha = DEMO ? '' : (localStorage.getItem('gpSenha') || ''); nomeAcesso = localStorage.getItem('gpNome') || ''; } catch {}
 carregar();
 </script>
 </body>
