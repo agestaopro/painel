@@ -896,9 +896,9 @@ function semaforo(nome) {
   const crit = A.filter(a => a.urg === 'Crítica' || (a.semContra && a.diasAtraso > 7)), atr = A.filter(a => a.atrasada);
   const prox = A.filter(a => pd(a.vigente) && !a.atrasada).sort((a,b) => pd(a.vigente) - pd(b.vigente))[0];
   if (crit.length) { const a = crit.sort((x,y) => y.diasAtraso - x.diasAtraso)[0];
-    return {cor:'vermelho', txt:'Crítico', frase: a.atrasada ? `${a.acao}: ${a.diasAtraso} dias de atraso` : `${a.acao}: ação crítica`}; }
+    return {cor:'vermelho', txt:'Crítico', frase: a.atrasada ? `${a.acao}: ${pl(a.diasAtraso, 'dia', 'dias')} de atraso` : `${a.acao}: ação crítica`}; }
   if (atr.length) { const a = atr[0];
-    return {cor:'amarelo', txt:'Atenção', frase: a.novo_prazo ? `${a.acao} replanejada · ${fd(a.novo_prazo).slice(0,5)}` : `${a.acao}: ${a.diasAtraso} dias de atraso`}; }
+    return {cor:'amarelo', txt:'Atenção', frase: a.novo_prazo ? `${a.acao} replanejada · ${fd(a.novo_prazo).slice(0,5)}` : `${a.acao}: ${pl(a.diasAtraso, 'dia', 'dias')} de atraso`}; }
   return {cor:'verde', txt:'No ritmo', frase: prox ? `Próxima entrega: ${prox.acao} · ${fd(prox.vigente).slice(0,5)}` : (A.length ? 'Em dia' : 'Sem ações em aberto')};
 }
 const ordSem = n => ({vermelho:0, amarelo:1, verde:2})[semaforo(n).cor];
