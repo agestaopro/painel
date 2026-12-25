@@ -320,10 +320,13 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
 #mRel .mbox{max-width:760px}#relVer{width:100%;height:46vh;border:1px solid var(--bd);border-radius:6px;background:#fff;margin-top:12px}.rl{display:grid;gap:4px;margin-bottom:12px;font-size:14px}.rl>b{font-size:13px;color:var(--mut);font-weight:600}.av2{background:#FCF1DA;color:#7A5000;border-radius:6px;padding:10px 12px;margin:0 0 12px;font-size:14px}.env{color:var(--ok)!important}button:disabled{opacity:.5;cursor:default}
 #boxAcoes{scroll-margin-top:76px}@media(max-width:640px){#relVer{height:34vh}.fixa .fim{margin-left:0;flex:1 1 100%}.apj{grid-template-columns:minmax(0,1fr)}}
 .lbox label{width:100%;text-align:left}.sen{position:relative;display:block}.lbox .sen input{padding-right:48px}.lbox .sen button{position:absolute;right:0;top:0;bottom:0;width:46px;min-height:0;padding:0;border:0;background:none;color:var(--mut)}.lbox .sen button:hover{color:var(--azul)}
+#espera{position:fixed;inset:0;z-index:40;background:#0d223573;display:grid;place-items:center;cursor:progress}#espera>div{background:#fff;border-radius:10px;padding:24px 34px;display:grid;gap:5px;justify-items:center;text-align:center;max-width:290px;box-shadow:0 12px 40px #0d223540}#espera b{font:700 17px Montserrat,Inter,sans-serif;margin-top:8px}#espera span{font-size:14px;color:var(--mut)}#espera svg{width:46px;height:46px;fill:none;stroke:var(--azul);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:vira 2s ease-in-out infinite}#espera .ar{fill:var(--turq);stroke:none}
+@keyframes vira{0%,55%{transform:rotate(0)}85%,100%{transform:rotate(180deg)}}@media(prefers-reduced-motion:reduce){#espera svg{animation:none}}
 </style>
 </head>
 <body>
 
+<div id="espera" class="oculto" role="status" aria-live="assertive"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3.500c0 2.500 5 4 5 5.500s-5 3-5 5.500V21M17 3v3.500c0 2.500-5 4-5 5.500s5 3 5 5.500V21"/><path class="ar" d="M9 19.500c0-2 3-2 3-3.500 0 1.500 3 1.500 3 3.500z"/></svg><b id="espTxt">Salvando…</b><span id="espSub">Aguarde um instante.</span></div></div>
 <div id="telaLogin" class="oculto">
   <form class="lbox" id="formLogin">
     <img src="logo.svg" alt="A GestãoPro" style="height:54px;margin-bottom:10px" onerror="this.remove()">
@@ -652,7 +655,7 @@ async function carregar() {
     render(); return;
   }
   if (!senha || !nomeAcesso) return mostrarLogin();
-  $('modo').textContent = 'Carregando…';
+  $('modo').textContent = 'Carregando…'; espera('Carregando os dados…');
   try {
     let r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op:'ler', senha, nome: nomeAcesso, entrada: !entrou})}); let j = await r.json();
     if (!j.ok) { if (/senha/i.test(j.erro)) { sair(); return mostrarLogin('Senha incorreta ou alterada.'); } throw new Error(j.erro); }
@@ -660,6 +663,7 @@ async function carregar() {
     $('telaLogin').classList.add('oculto');
     DB = Object.assign({Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}, j.data); render();
   } catch (e) { toast('Erro ao carregar: ' + e.message); }
+  finally { espera(''); }
   atualizarModo();
 }
 $('formLogin').onsubmit = async ev => {
@@ -675,7 +679,13 @@ $('formLogin').onsubmit = async ev => {
   } catch (e) { $('lErro').textContent = 'Não foi possível conectar: ' + e.message; }
 };
 
+let ocupado = false, relEspera = 0;
+function espera(txt) { ocupado = !!txt; clearTimeout(relEspera); $('espera').classList.toggle('oculto', !txt); if (!txt) return; $('espTxt').textContent = txt; $('espSub').textContent = 'Aguarde um instante.';
+  relEspera = setTimeout(() => $('espSub').textContent = 'Está demorando mais que o normal. Não feche a página.', 10000); }
+window.addEventListener('beforeunload', e => { if (ocupado) e.preventDefault(); });
+document.addEventListener('keydown', e => { if (ocupado) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 async function enviar(op, aba, extra) {
+  if (ocupado) return false; // evita salvar duas vezes
   if (DEMO) {
     const k = aba === 'Responsaveis' ? 'nome' : aba === 'Config' ? 'chave' : 'id';
     if (op === 'salvar') {
@@ -689,12 +699,14 @@ async function enviar(op, aba, extra) {
     try { localStorage.setItem('gpDemo1', JSON.stringify(DB)); } catch {}
     render(); return true;
   }
+  espera(op === 'excluir' ? 'Excluindo…' : 'Salvando…');
   try {
     const r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op, aba, senha, ...extra})});
     const j = await r.json();
     if (!j.ok) { toast(j.erro); if (/senha/i.test(j.erro)) sair(); return false; }
-    DB = Object.assign({Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}, j.data); render(); return true;
-  } catch (e) { toast('Erro ao salvar: ' + e.message); return false; }
+    DB = Object.assign({Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}, j.parcial ? DB : {}, j.data); render(); return true;
+  } catch (e) { toast('Não consegui confirmar se salvou. Clique em recarregar e confira antes de tentar de novo.'); return false; }
+  finally { espera(''); }
 }
 
 // ---------- login ----------
@@ -911,10 +923,10 @@ async function abrirRelatorio(id) {
   } catch (e) { $('relInfo').innerHTML = `<p class="av2">${esc(e.message)}</p>`; }
 }
 $('btnRelImp').onclick = () => { $('relVer').contentWindow.focus(); $('relVer').contentWindow.print(); };
-$('btnRelEnviar').onclick = async () => { const b = $('btnRelEnviar'), t = b.textContent; b.disabled = true; b.textContent = 'Enviando…';
+$('btnRelEnviar').onclick = async () => { const b = $('btnRelEnviar'), t = b.textContent; b.disabled = true; b.textContent = 'Enviando…'; espera('Enviando o relatório…');
   try { const j = await pedirRelatorio(true); if (j.falhas && j.falhas.length) { $('relInfo').innerHTML = `<p class="av2">Enviado para ${pl(j.enviados, 'pessoa', 'pessoas')}. Não consegui enviar para: ${esc(j.falhas.join(', '))}. Confira o e-mail cadastrado.</p>`; b.textContent = 'Enviado'; return; }
     fechar(); toast('Relatório enviado para ' + pl(j.enviados, 'pessoa', 'pessoas')); }
-  catch (e) { b.disabled = false; b.textContent = t; toast(e.message); } };
+  catch (e) { b.disabled = false; b.textContent = t; toast(e.message); } finally { espera(''); } };
 function abrirReu(id) { reuFim = false; $('btnSalvarReu').textContent = 'Salvar';
   const x = (DB.Reunioes || []).find(r => r.id === id) || {data: iso(HOJE), projeto: $('fProj').value};
   opcoes($('re_projeto'), nomesProj(), '—');
