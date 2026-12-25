@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icone.svg">
+<title>Gestão de Projetos</title>
+<style>
+:root{/* Paleta da marca — troque aqui pelas cores oficiais */
+--azul:#163653;--azul2:#2a4d7c;--azul3:#6f8db3;--bege:#e3d3b8;--bege2:#f4ede1;--bege3:#faf7f1;--ouro:#159DAD;
+--bg:var(--bege3);--card:#fff;--tx:#1f2a37;--mut:#6b6458;--bd:#e9e1d3;--pri:var(--azul2);--hd:var(--azul);
+--ok:#1a9b5b;--and:#2f7fd8;--ini:#8a94a6;--atr:#d92d20;--can:#b8bec9;--rep:#d97706;
+--u-critica:#d92d20;--u-alta:#f97316;--u-media:#eab308;--u-baixa:#22a06b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+header{background:linear-gradient(120deg,var(--azul) 0%,var(--azul2) 100%);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:12px}
+.marca img{height:42px;max-width:150px;object-fit:contain;background:#f6f2ea;border-radius:8px;padding:3px}
+.marca h1{font-size:18px;margin:0}.marca .sub{font-size:12px;opacity:.8}
+.hb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;padding:3px 9px;border-radius:10px;background:rgba(255,255,255,.15)}
+button{font:inherit;border:1px solid var(--bd);background:#fff;color:var(--tx);padding:7px 12px;border-radius:8px;cursor:pointer}
+button.pri{background:linear-gradient(120deg,var(--azul),var(--azul2));color:#fff;border-color:var(--azul)}
+button.dan{background:var(--atr);color:#fff;border-color:var(--atr)}
+button.link{border:none;background:none;color:var(--pri);padding:2px 4px}
+header button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+nav{display:flex;gap:2px;padding:0 16px;background:var(--bege2);border-bottom:1px solid var(--bd);overflow-x:auto}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:12px 14px;color:var(--mut);white-space:nowrap}
+nav button.on{color:var(--azul);border-bottom-color:var(--azul);font-weight:700}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;max-width:1320px;margin:0 auto}
+.chip{background:var(--azul);color:#fff;border:none;border-radius:16px;padding:4px 10px;font-size:12px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px;background:linear-gradient(180deg,var(--bege2),var(--bege3));border-bottom:1px solid var(--bd);align-items:end}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:4px}
+select,input,textarea{font:inherit;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx);min-width:140px}
+main{padding:16px;max-width:1320px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.card{background:linear-gradient(135deg,#fff 0%,var(--bege2) 100%);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.card .n{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.card .l{color:var(--mut);font-size:12px}.card .s{font-size:11px;color:var(--mut);margin-top:2px}
+.card.r .n{color:var(--atr)}.card.y .n{color:var(--rep)}.card.g .n{color:var(--ok)}.card.b .n{color:var(--azul2)}
+.card.az{background:linear-gradient(135deg,var(--azul) 0%,var(--azul2) 100%);border:none;color:#fff}.card.az .l,.card.az .s{color:rgba(255,255,255,.8)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.box{background:linear-gradient(180deg,#fff 0%,#fff 70%,var(--bege3) 100%);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px;overflow-x:auto}
+.box h2{color:var(--azul);font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.box h3{font-size:13px;margin:18px 0 6px;color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--bege2)}
+tr.atr td{background:#fff5f4}
+.st,.ub{font-size:12px;padding:2px 8px;border-radius:10px;white-space:nowrap;color:#fff;display:inline-block}
+.ub.m{outline:2px solid rgba(0,0,0,.25);outline-offset:-2px}
+.lock{font-size:12px;color:var(--rep);white-space:nowrap}
+.alerta{color:var(--atr);font-weight:600}
+.small{font-size:12px;color:var(--mut)}
+.vazio{color:var(--mut);padding:12px 0}
+.br{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;align-items:center;padding:8px 4px;cursor:pointer;border-radius:6px;border-bottom:1px solid #f0f2f5}
+.br:hover{background:var(--bege2)}
+.br .lab{grid-row:span 2;font-weight:600}
+.br .lin{display:grid;grid-template-columns:90px 1fr 46px;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
+.bar{height:10px;background:#edf0f5;border-radius:5px;overflow:hidden}
+.bar>div{height:100%;border-radius:5px}
+.br .det{grid-column:2;font-size:12px;color:var(--mut)}
+@media(max-width:600px){.br{grid-template-columns:1fr}.br .lab{grid-row:auto}.br .det{grid-column:1}}
+/* Gantt */
+#gantt{overflow-x:auto}
+.gantt{min-width:780px}
+.gl{position:sticky;left:0;z-index:4;background:#fff}.gf .gl{background:var(--bege)}.gh .gl{background:#fff}
+.gh,.gr,.gf{display:grid;grid-template-columns:250px 1fr;align-items:center}
+.gh{border-bottom:1px solid var(--bd);font-size:11px;color:var(--mut);height:28px}
+.gf{background:linear-gradient(90deg,var(--bege),var(--bege3));font-weight:700;font-size:12px;color:var(--hd);height:26px;border-bottom:1px solid var(--bd)}
+.gf .gl{padding:4px 8px}
+.gr{border-bottom:1px solid #f0f2f5;min-height:40px}
+.gl{padding:6px 8px;font-size:13px;overflow:hidden}
+.gl .small{display:block}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.gt{position:relative;height:40px}
+.gh .gt{height:28px}.gf .gt{height:26px}
+.gm{position:absolute;top:0;bottom:0;border-left:1px solid #eef0f4;padding-left:4px;line-height:28px;white-space:nowrap}
+.gb{position:absolute;top:12px;height:16px;border-radius:5px;cursor:pointer;min-width:4px;overflow:hidden}
+.gb>i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.35)}
+.go{position:absolute;top:8px;height:24px;border-left:2px dashed #111;opacity:.7;z-index:3;pointer-events:none}
+.ghoje{position:absolute;top:0;bottom:0;border-left:2px solid var(--atr);z-index:2}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(16,24,40,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:680px;max-height:94vh;overflow:auto}
+.mbox h3{margin:0 0 14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{min-width:0;width:100%}
+.form fieldset{grid-column:1/-1;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:0}
+.form legend{font-size:12px;color:var(--mut);padding:0 4px}
+.deps{display:flex;flex-direction:column;gap:4px;max-height:160px;overflow:auto}
+.deps label{flex-direction:row;align-items:center;gap:8px;color:var(--tx);font-size:13px}
+.deps input{min-width:auto;width:auto}
+.info{font-size:12px;color:var(--mut);margin-top:6px}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+.macoes{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.resumo{font-size:15px;color:var(--azul);margin:0 0 14px}.resumo b{font-size:17px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pc{border-radius:16px;padding:18px;cursor:pointer;border:1px solid var(--bd);background:linear-gradient(150deg,#fff 0%,var(--bege2) 60%,var(--bege) 100%);transition:transform .15s,box-shadow .15s}
+.pc:nth-child(3n+2){background:linear-gradient(150deg,#fff 0%,#eef3f8 60%,#dbe6f1 100%)}
+.pc:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(31,58,95,.12)}
+.pc .top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.pc h3{margin:0;font-size:16px;color:var(--azul)}
+.pc .pst{font-size:12px;white-space:nowrap;color:var(--mut)}
+.pc .big{font-size:34px;font-weight:700;color:var(--azul);margin:12px 0 4px}
+.pc .big span{font-size:13px;font-weight:400;color:var(--mut)}
+.pc .bar{height:10px;background:rgba(31,58,95,.1)}
+.pc .bar>div{background:linear-gradient(90deg,var(--azul3),var(--azul))}
+.pc .ln{font-size:13px;margin-top:10px;color:var(--tx)}
+.pc .nx{font-size:12px;color:var(--mut);margin-top:6px;border-top:1px dashed var(--bd);padding-top:8px}
+.rs{padding:10px 4px;border-bottom:1px solid var(--bd);cursor:pointer}
+.rs .lin{display:grid;grid-template-columns:120px 1fr 44px;gap:10px;align-items:center}
+.rs .bar>div{background:linear-gradient(90deg,var(--azul3),var(--azul))}
+.rs .det{display:none;font-size:12px;color:var(--mut);margin:8px 0 0 130px;line-height:1.7}
+.rs.open .det{display:block}
+@media(max-width:600px){.rs .lin{grid-template-columns:90px 1fr 40px}.rs .det{margin-left:0}}
+
+/* ---------- celular ---------- */
+@media(max-width:640px){
+  main{padding:12px}
+  header{padding:10px 12px}.marca h1{font-size:16px}
+  nav{padding:0 6px}nav button{padding:11px 10px;font-size:13px}
+  .box{padding:14px}
+  .box h2 .hb{width:100%}.box h2 input{flex:1}
+  .cards{grid-template-columns:1fr 1fr}
+  .filtros label,.filtros select{width:100%}.filtros label{flex:1 1 45%}
+  /* tabelas viram cartões */
+  .box table,.box tbody,.box tr,.box td{display:block;width:100%}
+  .box tr:first-child{display:none}
+  .box tr{border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;padding:6px 10px;background:#fff}
+  .box tr.atr{background:#fff5f4}.box tr.atr td{background:none}
+  .box td{border:none;padding:4px 0;display:flex;gap:10px;justify-content:space-between;text-align:right}
+  .box td:first-child{display:block;text-align:left;font-weight:600;font-size:15px;padding-bottom:6px;border-bottom:1px dashed var(--bd);margin-bottom:4px}
+  .box td::before{content:attr(data-l);color:var(--mut);font-size:12px;font-weight:400;text-align:left;flex-shrink:0}
+  .box td:first-child::before{content:none}
+  .box td.num{text-align:right}
+  .box td .v{text-align:right}
+  /* gantt */
+  .gantt{min-width:620px}
+  .gh,.gr,.gf{grid-template-columns:140px 1fr}
+  .gl{font-size:12px}
+}
+.secao{margin-top:28px!important;display:flex;align-items:center;gap:12px;margin:6px 0 12px;font-size:17px;font-weight:700;color:var(--azul)}
+section > .secao:first-child{margin-top:4px!important}
+.secao i{flex:1;height:2px;background:linear-gradient(90deg,var(--ouro),transparent);border-radius:2px}
+.secao + .resumo{margin-top:-2px}
+.agenda{margin-bottom:20px;background:linear-gradient(160deg,#fff 0%,#eef2f8 100%);border-color:#d9e1ec}
+.semana{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.semana.fds{grid-template-columns:repeat(7,1fr)}
+.dia{background:var(--bege3);border:1px solid var(--bd);border-radius:12px;padding:8px;min-height:90px}
+.dia.hoje{background:linear-gradient(160deg,#fff,var(--bege2));border:2px solid var(--azul)}
+.dia h4{margin:0 0 6px;font-size:12px;color:var(--mut);font-weight:600;text-transform:capitalize}
+.dia.hoje h4{color:var(--azul)}
+.reu{background:#fff;border-left:3px solid var(--azul2);border-radius:6px;padding:5px 7px;margin-bottom:5px;font-size:12px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.reu:hover{background:var(--bege2)}
+.reu b{color:var(--azul)}.reu .small{display:block;font-size:11px}
+.nav-sem{display:flex;gap:6px;align-items:center}
+.nav-sem button{padding:4px 10px}
+@media(max-width:640px){.semana,.semana.fds{grid-template-columns:1fr}.dia{min-height:auto}.dia.vazio-m{display:none}}
+.ptopo{background:linear-gradient(135deg,#fff,var(--bege2));border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.ptopo h2 button{font-size:14px;font-weight:600;padding:7px 12px}
+.ptopo h2{margin:0;font-size:22px;color:var(--azul);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ptopo .lin2{display:grid;grid-template-columns:110px 1fr 50px;gap:10px;align-items:center;font-size:13px;color:var(--mut);margin-top:8px}
+.ptopo .lin2 .bar{height:10px}
+.sem{display:inline-block;width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.sem.vermelho{background:#d92d20}.sem.amarelo{background:#eab308}.sem.verde{background:#22a06b}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.tres{grid-template-columns:1fr}}
+.h-red{color:var(--atr)!important}.h-ok{color:var(--ok)!important}
+.li{padding:9px 0;border-bottom:1px solid var(--bd);cursor:pointer;font-size:14px}
+.li:last-child{border-bottom:none}.li:hover{background:var(--bege3)}
+.li .small{display:block;margin-top:2px}
+.rnav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.rnav button{font-size:16px;padding:6px 14px}
+.rtopo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rtopo h2{margin:0;font-size:26px;color:var(--azul);display:flex;align-items:center;gap:10px}
+.rtopo .pct{font-size:34px;font-weight:700;color:var(--azul)}
+body.cheia header,body.cheia nav{display:none}
+body.cheia main{max-width:none;padding:28px 40px}
+body.cheia .li{font-size:17px}body.cheia .rtopo h2{font-size:32px}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.rc{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:linear-gradient(150deg,#fff,var(--bege2));cursor:pointer;text-align:left;font:inherit;color:var(--tx)}
+.rc:hover{border-color:var(--azul3)}
+.rc.on{background:linear-gradient(120deg,var(--azul),var(--azul2));color:#fff;border-color:var(--azul)}
+.rc.on .small,.rc.on .alerta{color:#fff}
+.rc b{display:block;font-size:14px}.rc .small{display:block}.rc .n{font-size:24px;font-weight:700;line-height:1.2}
+#telaLogin{position:fixed;inset:0;z-index:30;background:linear-gradient(150deg,var(--bege3),var(--bege));display:flex;align-items:center;justify-content:center;padding:16px}
+.lbox{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:28px 24px;width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.lbox h2{margin:0;color:var(--azul);font-size:20px}.lbox input{width:100%}.lbox button{width:100%;padding:10px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1d2330;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:20}
+.oculto{display:none!important}
+
+/* ---- visual leve e arredondado ---- */
+header{background:#fff;color:var(--azul);border-bottom:1px solid var(--bd)}
+header .tag{background:var(--bege2);color:var(--azul);border:1px solid var(--bd)}
+header button,header .link{color:var(--azul)}
+.marca h1{color:var(--azul);font-weight:600}.marca .sub{color:var(--mut);opacity:1}
+.marca img{background:none;border-radius:50%;padding:0}
+nav{background:#fbf9f5}
+nav button{border-radius:999px;border-bottom:none;margin:7px 0;padding:8px 16px}
+nav button.on{background:var(--bege2);border-bottom:none;font-weight:600}
+button,select,input,.chip{border-radius:999px}
+button{padding:7px 16px}
+textarea{border-radius:18px}
+button.pri{background:var(--azul2);border-color:var(--azul2)}
+.card,.box,.pc,.mbox,.rc,.dia{border-radius:26px}
+.pc,.pc:nth-child(3n+2),.pc:nth-child(3n){background:#fff;border-top:3px solid var(--ouro)}
+.pc:hover{box-shadow:0 8px 24px rgba(22,54,83,.08)}
+.card.az{background:#fff;border:1px solid var(--bd);color:var(--tx)}.card.az .l,.card.az .s{color:var(--mut)}
+.br{border-radius:14px}
+.st,.ub,.pst,.tag{border-radius:999px}
+.sem{border-radius:50%}
+.anos{display:flex;gap:6px;align-items:center;margin:0 0 12px}
+.anos button.on{background:var(--azul2);color:#fff;border-color:var(--azul2)}
+.impl-topo{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid var(--bd);border-radius:26px;padding:20px 24px;margin-bottom:14px}
+.impl{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--bd);border-radius:22px;padding:16px 20px;margin-bottom:10px}
+.impl .num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bege2);color:var(--azul);font-weight:700;font-size:16px}
+.impl.ok .num{background:var(--ok);color:#fff}.impl.ok{border-color:#cfe9da}
+.impl .txt{display:flex;flex-direction:column;gap:3px}.impl .txt b{color:var(--azul);font-size:15px}
+.impl-st{font-size:12px;font-weight:600;color:var(--rep)}.impl.ok .impl-st{color:var(--ok)}
+.impl-pronto{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:linear-gradient(135deg,#eef7f1,#fff);border:1px solid #cfe9da;border-radius:26px;padding:22px;margin-top:6px}
+.impl-pronto b{font-size:18px;color:var(--ok)}
+@media (max-width:640px){.impl{grid-template-columns:40px 1fr}.impl button{grid-column:1/3}}
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 6px;background:var(--bege3);border-radius:16px;padding:10px 12px}
+.inv div{display:flex;flex-direction:column}.inv span{font-size:11px;color:var(--mut)}.inv b{font-size:15px;color:var(--azul)}.inv b.ret{color:var(--ok)}
+.barinv{height:8px;border-radius:99px;background:#eee6d8;overflow:hidden}.barinv i{display:block;height:100%;background:var(--ouro);border-radius:99px}
+
+/* ======== visual B.I. (tokens InSof) ======== */
+:root{--bg:#F8FAFC;--card:#fff;--bd:#E2E8F0;--tx:#0F172A;--mut:#64748B;--azul:#163653;--azul2:#117F8C;--ouro:#159DAD;--pri:#117F8C;--hd:#163653;
+--bege:#F1F5F9;--bege2:#F1F5F9;--bege3:#F8FAFC;--atr:#991B1B;--ok:#166534;--rep:#92400E}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#475569;font-feature-settings:"tnum"}
+header{height:64px;background:#fff!important;border-bottom:1px solid var(--bd);padding:0 24px}
+.marca h1{color:var(--tx);font-size:16px;font-weight:700}.marca .sub{font-size:11px}
+.marca img{height:34px;border-radius:8px}
+header .tag{background:#F1F5F9;color:#475569;border:0;border-radius:6px;font-weight:500}
+nav{background:#fff;border-bottom:1px solid var(--bd);padding:0 24px;gap:6px}
+nav button,nav button.on{border-radius:0!important;margin:0!important;padding:14px 12px!important;background:none!important;border-bottom:2px solid transparent!important;font-weight:500!important}
+nav button.on{color:var(--tx)!important;border-bottom-color:var(--ouro)!important}
+button,select,input,.chip,.st,.ub,.pst,.tag{border-radius:6px!important}
+textarea{border-radius:8px!important}
+button{padding:7px 12px;font-weight:500;font-size:13px}
+button.pri{background:var(--azul)!important;border-color:var(--azul)!important;color:#fff}
+.card,.box,.pc,.mbox,.rc,.dia,.ptopo,.impl,.impl-topo,.impl-pronto{border-radius:12px!important}
+.box,.pc,.ptopo,.impl,.impl-topo{background:#fff!important;border:1px solid var(--bd)!important;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.box h2,.pc h3,.ptopo h2{color:var(--tx)!important}
+.box h2{font-size:14px;font-weight:600}
+.pc{border-top:1px solid var(--bd)!important}
+.pc .big{font-size:22px!important;color:var(--tx)!important}
+.pc .bar,.barinv{height:6px!important;background:#F1F5F9!important;border-radius:99px}.pc .bar>div{background:var(--azul2)!important}.barinv i{background:var(--azul2)!important}
+.inv{background:#F8FAFC!important;border-radius:8px!important}.inv b{color:var(--tx)!important}.inv b.ret{color:var(--ok)!important}
+th{font-size:11px!important;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)!important}
+td{color:var(--tx)}
+.st{font-weight:500}
+#anos{display:none!important}
+/* KPIs */
+.kpis4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:4px 0 18px}
+.kp{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.kp .l{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600}
+.kp .n{font-size:26px;font-weight:700;color:var(--tx);margin-top:6px;line-height:1.1}.kp .n small{font-size:14px;color:var(--mut);font-weight:500}
+.kp .s{font-size:12px;color:var(--mut);margin-top:4px}
+.kp.saude{display:flex;align-items:center;gap:14px}.kp.saude .lg{display:grid;gap:3px;font-size:12px}
+.kp .dt{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.pag-tit{font-size:20px;font-weight:600;color:var(--tx);margin:0}.pag-sub{color:var(--mut);margin:2px 0 16px}
+/* Ações: filtros compactos */
+.rcards{display:flex!important;flex-wrap:wrap;gap:8px!important}
+.rc{background:#fff!important;padding:6px 10px!important;border-radius:6px!important;display:inline-flex!important;align-items:center;gap:6px}
+.rc .n{font-size:13px!important;font-weight:700;color:var(--tx)}.rc .small{display:none}
+.rc.on{background:var(--azul)!important;border-color:var(--azul)!important;color:#fff!important}.rc.on b,.rc.on .n{color:#fff!important}
+/* Reunião: colunas */
+.tres .box{background:#F1F5F9!important;border:0!important;box-shadow:none}
+.tres .box h2{font-size:11px!important;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)!important}
+.tres .box .br,.tres .box .it,.tres .box tr{background:#fff}
+.dia{background:#fff!important}.dia.hoje{border-color:var(--azul2)!important;box-shadow:inset 0 2px 0 var(--azul2)}
+.reu{border-left-color:var(--ouro)!important;background:#F8FAFC!important;box-shadow:none!important}
+.invmini .inv{margin-top:10px;padding:8px 10px}.invmini .inv b{font-size:13px!important}.invmini .barinv,.invmini .small{display:none}
+
+.kpis4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.kpis4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kp{padding:12px}.kp.saude{align-items:flex-start;gap:8px}.kp.saude svg{width:40px;height:40px;flex:none}}
+.marca img{height:38px!important;border-radius:0}.marca h1:empty{display:none}
+.tdec{background:#DFF2F4;color:#163653;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.ata{white-space:pre-wrap;overflow-wrap:anywhere}.fases{display:grid;gap:6px;margin-top:10px}.fases div{display:grid;grid-template-columns:104px 1fr 40px;gap:8px;align-items:center;font-size:12px;color:var(--mut)}.fases b{text-align:right;color:var(--tx);font-weight:500}
+.quatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:1100px){.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.quatro{grid-template-columns:1fr}}
+.quatro .box{background:#F1F5F9!important;border:0!important;box-shadow:none}.quatro .box h2{font-size:12px!important;color:var(--mut)!important}
+@media(max-width:640px){header{height:auto!important;padding:10px 12px!important}nav{padding:0 8px!important}select,input,textarea{font-size:16px}}
+</style>
+</head>
+<body>
+
+<div id="telaLogin" class="oculto">
+  <form class="lbox" id="formLogin">
+    <img src="logo.svg" alt="A GestãoPro" style="height:54px;margin-bottom:10px" onerror="this.remove()">
+    <h2>Acesso restrito</h2>
+    <p class="small">Digite a senha para entrar no painel.</p>
+    <input type="password" id="lSenha" autocomplete="current-password" autocapitalize="off" placeholder="Senha" aria-label="Senha">
+    <button class="pri" type="submit">Entrar</button>
+    <p class="alerta" id="lErro" aria-live="polite"></p>
+  </form>
+</div>
+<header>
+  <div class="marca"><img id="logo" class="oculto" alt="Logo"><div><h1 id="empresa">Gestão de Projetos</h1><div class="sub" id="titulo"></div></div></div>
+  <div class="hb">
+    <span class="tag" id="modo">…</span>
+    <button id="btnAtualizar" title="Recarregar dados">↻</button>
+    <button class="edit" id="btnCfg" title="Configurações">⚙</button>
+    <button id="btnLogin">Entrar para editar</button>
+  </div>
+</header>
+
+<nav id="abas">
+  <button data-t="projetos" class="on">Gestão dos Projetos</button>
+  <button data-t="reuniao">Reunião</button>
+  <button data-t="acoes">Ações</button>
+  <button data-t="clientes" id="abaCli">Clientes</button>
+  <button data-t="implantacao" id="abaImpl" class="oculto">Implantação</button>
+</nav>
+
+<main>
+  <section id="t-projetos">
+    <div class="anos" id="anos"></div>
+    <p class="resumo" id="resumo"></p>
+    <div class="pcards" id="pcards"></div>
+    <p style="margin-top:14px;display:flex;gap:10px;align-items:center"><button class="link" id="btnGerenciar">Gerenciar projetos ▾</button><span style="flex:1"></span><button id="btnRelatorio">📄 Gerar relatório</button></p>
+    <div class="box oculto" id="gerProj"><h2>Cadastro de projetos <button class="pri edit" id="btnNovoProj">+ Novo projeto</button></h2><div id="tabProj"></div></div>
+
+    <div class="secao"><span>📅 Agenda da semana</span><i></i></div>
+    <div class="box agenda">
+      <h2><span class="small" id="semTxt"></span>
+        <span class="nav-sem"><button id="semAnt" title="Semana anterior">◀</button><button id="semHoje">Hoje</button><button id="semProx" title="Próxima semana">▶</button>
+        <button class="pri edit" id="btnNovaReu">+ Reunião</button></span></h2>
+      <div id="semana"></div>
+    </div>
+  </section>
+
+  <section id="t-projeto" class="oculto">
+    <p><button class="link" id="btnVoltar">← Todos os projetos</button></p>
+    <div class="ptopo" id="pTopo"></div>
+    <div class="tres">
+      <div class="box"><h2 class="h-red">⚠ Precisa de atenção</h2><div id="pAtencao"></div></div>
+      <div class="box"><h2>📅 Próximos 30 dias</h2><div id="pProx"></div></div>
+      <div class="box"><h2 class="h-ok">✓ Concluído recentemente</h2><div id="pConc"></div></div>
+    </div>
+    <div class="box">
+      <h2><button class="link" id="btnLinha" style="font-size:15px;font-weight:700">Linha do tempo ▾</button>
+        <label class="small" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="gConc" style="min-width:auto"> mostrar concluídas</label>
+        <select id="gProj" class="oculto"></select></h2>
+      <div id="linhaBox" class="oculto">
+        <div id="gantt"></div>
+        <div class="leg">
+          <span><i style="background:var(--ini)"></i>Não iniciada</span><span><i style="background:var(--and)"></i>Em andamento</span>
+          <span><i style="background:var(--ok)"></i>Concluída</span><span><i style="background:var(--atr)"></i>Atrasada</span>
+          <span><i style="background:var(--atr);width:2px;border-radius:0"></i>Hoje</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t-reuniao" class="oculto">
+    <div class="rnav">
+      <button id="rAnt" aria-label="Projeto anterior">◀</button>
+      <span id="rPos" class="small"></span>
+      <button id="rProx" aria-label="Próximo projeto">▶</button>
+      <span style="flex:1"></span>
+      <button id="rCheia">⛶ Tela cheia</button>
+    </div>
+    <div id="rConteudo"></div>
+  </section>
+
+  <section id="t-acoes" class="oculto">
+    <div class="rcards" id="respCards"></div>
+    <div class="fbar"><button id="btnFiltrar">⚲ Filtrar</button><span id="chips" class="hb"></span></div>
+    <div class="filtros oculto" id="filtros">
+      <label>Responsável<select id="fResp"></select></label>
+      <label>Projeto<select id="fProj"></select></label>
+      <label>Fase<select id="fFase"></select></label>
+      <label>Status<select id="fStatus"></select></label>
+      <label>Urgência<select id="fUrg"></select></label>
+      <button id="btnLimpar">Limpar filtros</button>
+    </div>
+    <div class="box">
+      <h2>Ações
+        <span class="hb"><label class="small" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="aTodas" style="min-width:auto"> incluir concluídas</label>
+        <input id="busca" placeholder="Buscar…"><button class="pri edit" id="btnNovaAcao">+ Nova ação</button></span>
+      </h2>
+      <div id="tabAcoes"></div>
+    </div>
+  </section>
+
+  <section id="t-clientes" class="oculto">
+    <div class="kpis4" id="kpiCli"></div>
+    <div class="box"><h2>Clientes <button class="pri edit" id="btnNovoCli">+ Novo cliente</button></h2><div id="tabCli"></div></div>
+  </section>
+
+  <section id="t-implantacao" class="oculto">
+    <div class="impl-topo"><div><h2 style="margin:0;color:var(--azul)">Bem-vindo ao seu sistema de gestão de projetos</h2>
+      <p class="small" style="margin:6px 0 0">Siga as etapas abaixo para deixar o painel com a cara da sua equipe. Tudo o que você cadastrar aqui já fica valendo.</p></div>
+      <div class="impl-anel" id="implAnel"></div></div>
+    <div id="implEtapas"></div>
+    <div id="implFim"></div>
+  </section>
+
+  <section id="t-config" class="oculto">
+    <div class="box"><h2>Empresa</h2>
+      <div class="form">
+        <label class="full">Nome da empresa<input id="c_empresa" maxlength="100"></label>
+        <label class="full">Subtítulo<input id="c_titulo" maxlength="100" placeholder="Gestão de Projetos"></label>
+        <label class="full">Link da logo (imagem pública .png ou .jpg)<input id="c_logo_url" maxlength="500" placeholder="https://…/logo.png"></label>
+        <label>Horário do e-mail diário<input id="c_hora_email" maxlength="5" placeholder="06:00"></label>
+      </div>
+      <div class="macoes"><span></span><button class="pri" id="btnSalvarCfg">Salvar empresa</button></div>
+    </div>
+    <div class="box"><h2>Responsáveis <button class="pri" id="btnNovoResp">+ Novo responsável</button></h2><div id="tabResp"></div></div>
+    <p class="small"><button class="link" id="btnReabrirImpl">Abrir o roteiro de implantação</button></p>
+  </section>
+</main>
+
+<!-- Modal responsável -->
+<div class="modal" id="mResp"><div class="mbox">
+  <h3 id="mRespTit">Responsável</h3>
+  <div class="form">
+    <label class="full">Nome<input id="r_nome" maxlength="100"></label>
+    <label>E-mail<input id="r_email" type="email" maxlength="150"></label>
+    <label>Área<input id="r_area" maxlength="100"></label>
+  </div>
+  <div class="info" id="r_info"></div>
+  <div class="macoes">
+    <button class="dan" id="btnExcluirResp">Remover</button>
+    <span class="hb"><button data-fechar>Fechar</button><button class="pri" id="btnSalvarResp">Salvar</button></span>
+  </div>
+</div></div>
+
+<!-- Modal ação -->
+<div class="modal" id="mAcao"><div class="mbox">
+  <h3 id="mAcaoTit">Ação</h3>
+  <div class="form">
+    <input type="hidden" id="a_id">
+    <label class="full">Ação<input id="a_acao" maxlength="300"></label>
+    <label>Responsável<select id="a_responsavel"></select></label>
+    <label>Projeto<select id="a_projeto"></select></label>
+    <label>Fase<select id="a_fase"></select></label>
+    <label>Status<select id="a_status"></select></label>
+    <label>Início<input type="date" id="a_inicio"></label>
+    <label>Prazo final (original)<input type="date" id="a_prazo"></label>
+    <label>Novo prazo<input type="date" id="a_novo_prazo"></label>
+    <label>Concluída em<input type="date" id="a_concluida_em"></label>
+    <label class="full">Contramedida<textarea id="a_contramedida" rows="2" maxlength="1000"></textarea></label>
+    <label>Avanço físico (%)<input type="number" id="a_avanco" min="0" max="100" step="1"></label>
+    <label>Urgência<select id="a_urgencia"></select></label>
+    <label>Tipo<select id="a_tipo"></select></label>
+    <label>Orçamento previsto (R$)<input type="number" id="a_orcamento_previsto" min="0" step="0.01"></label>
+    <label>Orçamento realizado (R$)<input type="number" id="a_orcamento_realizado" min="0" step="0.01"></label>
+    <label class="full">Observação<textarea id="a_observacao" rows="2" maxlength="1000"></textarea></label>
+    <fieldset><legend>Esta ação precisa que outra aconteça antes?</legend>
+      <div class="deps" id="a_deps"></div>
+      <div class="info" id="a_libera"></div>
+    </fieldset>
+  </div>
+  <div class="macoes">
+    <span class="hb"><button class="dan edit" id="btnExcluirAcao">Excluir</button><button class="edit" id="btnReabrir">Reabrir ação</button></span>
+    <span class="hb"><button data-fechar>Fechar</button><button class="pri edit" id="btnSalvarAcao">Salvar</button></span>
+  </div>
+</div></div>
+
+<!-- Modal reunião -->
+<div class="modal" id="mReu"><div class="mbox">
+  <h3 id="mReuTit">Reunião</h3>
+  <div class="form">
+    <input type="hidden" id="re_id">
+    <label class="full">Assunto<input id="re_assunto" maxlength="200"></label>
+    <label>Data<input type="date" id="re_data"></label>
+    <label>Hora<input type="time" id="re_hora"></label>
+    <label>Projeto (opcional)<select id="re_projeto"></select></label>
+    <label>Local ou link<input id="re_local" maxlength="300"></label>
+    <label class="full">Participantes<input id="re_participantes" maxlength="300" placeholder="Ex.: Ana, Bruno"></label>
+    <label class="full">Pauta (um item por linha)<textarea id="re_pauta" rows="5" maxlength="3000" placeholder="1. Prazos&#10;2. Decisões pendentes&#10;3. Próximos passos"></textarea></label>
+    <label class="full">Anotações e decisões<textarea id="re_ata" rows="5" maxlength="5000" placeholder="O que foi discutido e decidido"></textarea></label>
+    <label class="full" style="flex-direction:row;align-items:center;gap:8px;color:var(--tx);font-size:13px"><input type="checkbox" id="re_agenda" style="width:auto;min-width:auto"> Criar evento no Google Agenda e enviar convite aos participantes</label>
+  </div>
+  <div class="macoes">
+    <button class="dan edit" id="btnExcluirReu">Excluir</button>
+    <span class="hb"><button data-fechar>Fechar</button><button class="pri edit" id="btnSalvarReu">Salvar</button></span>
+  </div>
+</div></div>
+
+<!-- Modal cliente -->
+<div class="modal" id="mCli"><div class="mbox"><h3>Cliente</h3><div class="form">
+    <input type="hidden" id="k_id">
+    <label class="full">Nome<input id="k_nome" maxlength="200"></label>
+    <label>Contato<input id="k_contato" maxlength="120"></label><label>Situação<select id="k_situacao"></select></label>
+    <label>Telefone<input id="k_telefone" type="tel" maxlength="40"></label><label>E-mail<input id="k_email" type="email" maxlength="150"></label>
+    <label class="full">Sistema<input id="k_sistema" maxlength="200"></label>
+    <label>Implantação (R$)<input type="number" min="0" step="0.01" id="k_valor_implantacao"></label><label>Mensalidade (R$)<input type="number" min="0" step="0.01" id="k_mensalidade"></label>
+    <label>Dia do vencimento<input type="number" min="1" max="31" id="k_dia_vencimento"></label><label>Início do contrato<input type="date" id="k_inicio"></label>
+    <label class="full">Observação<textarea id="k_observacao" rows="2" maxlength="1000"></textarea></label></div>
+  <div class="macoes"><button class="dan edit" id="btnExcluirCli">Excluir</button><span class="hb"><button data-fechar>Fechar</button><button class="pri edit" id="btnSalvarCli">Salvar</button></span></div>
+</div></div>
+
+<!-- Modal projeto -->
+<div class="modal" id="mProj"><div class="mbox">
+  <h3>Projeto</h3>
+  <div class="form">
+    <input type="hidden" id="p_id">
+    <label class="full">Nome<input id="p_nome" maxlength="200"></label>
+    <label>Gerente<select id="p_gerente"></select></label>
+    <label>Status<select id="p_status"></select></label>
+    <label>Início<input type="date" id="p_inicio"></label>
+    <label>Fim<input type="date" id="p_fim"></label>
+    <label class="full">Cliente<select id="p_cliente"></select></label>
+  </div>
+  <div class="macoes">
+    <button class="dan edit" id="btnExcluirProj">Excluir</button>
+    <span class="hb"><button data-fechar>Fechar</button><button class="pri edit" id="btnSalvarProj">Salvar</button></span>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======================= CONFIGURAÇÃO =======================
+   Cole aqui o link do App da Web do Apps Script (termina em /exec).
+   Vazio = MODO DEMONSTRAÇÃO (dados de exemplo só neste navegador). */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzWVQn5wlrtaBpLU18Z1A3KpJAezJZH_ZWPBMyLnONvbXYhPUnjJYOn9TF4z0Ix5arJ/exec';
+/* ============================================================ */
+
+const STATUS = ['Não iniciada', 'Em andamento', 'Concluída', 'Cancelada'];
+const FASES = ['Definição', 'Construção', 'Dados e acessos', 'Testes', 'Entrega'];
+const TIPOS = ['Tarefa', 'Decisão'];
+const SIT = ['Conversa', 'Proposta', 'Contratado', 'Em manutenção', 'Encerrado'];
+const URG = ['Crítica', 'Alta', 'Média', 'Baixa'];
+const PASTEL = {'Crítica':'background:#FEE2E2;color:#991B1B','Atrasada':'background:#FEE2E2;color:#991B1B','Alta':'background:#FFEDD5;color:#9A3412','Média':'background:#FEF3C7;color:#92400E','Baixa':'background:#DCFCE7;color:#166534',
+  'Concluída':'background:#DCFCE7;color:#166534','Em andamento':'background:#DBEAFE;color:#1E3A8A','Não iniciada':'background:#F1F5F9;color:#475569','Cancelada':'background:#F1F5F9;color:#94A3B8','Replanejada':'background:#FEF3C7;color:#92400E'};
+const URG_COR = {'Crítica':'var(--u-critica)','Alta':'var(--u-alta)','Média':'var(--u-media)','Baixa':'var(--u-baixa)'};
+const COR = {'Não iniciada':'var(--ini)','Em andamento':'var(--and)','Concluída':'var(--ok)','Cancelada':'var(--can)','Atrasada':'var(--atr)'};
+const PROJ_ST = ['Planejado','Em andamento','Concluído','Suspenso'];
+const DEMO = !API_URL;
+let DB = {Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]};
+let X = []; // ações enriquecidas
+let senha = '', verTodas = false;
+const $ = id => document.getElementById(id);
+
+// ---------- utilidades ----------
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd = s => { if (!s) return null; const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], m[2]-1, +m[3]) : null; };
+const HOJE = (() => { const d = new Date(); d.setHours(0,0,0,0); return d; })();
+const dias = (a, b) => Math.round((b - a) / 86400000);
+const fd = s => { const d = pd(s); return d ? d.toLocaleDateString('pt-BR') : '—'; };
+const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const num = v => { const n = Number(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+const brl = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const abertos = a => a.status !== 'Concluída' && a.status !== 'Cancelada';
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 3000); }
+const cfg = k => (DB.Config.find(c => c.chave === k) || {}).valor || '';
+
+// ---------- regras: atraso, dependências, urgência ----------
+function enriquecerTudo() {
+  const base = DB.Acoes.map(a => {
+    const vig = a.novo_prazo || a.prazo, dv = pd(vig);
+    const ab = abertos(a);
+    const atrasada = !!(ab && dv && dv < HOJE);
+    let av = num(a.avanco_fisico); if (av > 1) av = av / 100; if (a.status === 'Concluída') av = 1;
+    return {...a, vigente: vig, aberta: ab, atrasada, diasAtraso: atrasada ? dias(dv, HOJE) : 0,
+      ate: dv ? dias(HOJE, dv) : null, replanejada: !!a.novo_prazo, semContra: atrasada && !String(a.contramedida||'').trim(),
+      av: Math.max(0, Math.min(1, av)), prev: num(a.orcamento_previsto), real: num(a.orcamento_realizado),
+      deps: String(a.depende_de || '').split(/[,;\s]+/).map(s => s.trim()).filter(Boolean)};
+  });
+  const byId = Object.fromEntries(base.map(a => [a.id, a]));
+  base.forEach(a => {
+    a.deps = a.deps.filter(id => byId[id] && id !== a.id);
+    a.pendentes = a.deps.filter(id => byId[id].status !== 'Concluída' && byId[id].status !== 'Cancelada');
+    a.bloqueada = a.aberta && a.pendentes.length > 0;
+    a.libera = base.filter(b => b.deps.includes(a.id)).map(b => b.id);
+  });
+  // ações abertas que dependem desta, direta ou indiretamente
+  base.forEach(a => {
+    const vistos = new Set(), fila = [...a.libera];
+    while (fila.length) { const id = fila.shift(); if (vistos.has(id)) continue; vistos.add(id); fila.push(...byId[id].libera); }
+    a.trava = [...vistos].filter(id => byId[id].aberta).length;
+    let p = 0;
+    if (a.aberta) {
+      if (a.diasAtraso > 7) p += 3; else if (a.diasAtraso >= 1) p += 2;
+      else if (a.ate !== null && a.ate <= 3) p += 2; else if (a.ate !== null && a.ate <= 7) p += 1;
+      p += Math.min(a.trava, 3);
+    }
+    a.pontos = p;
+    a.urgSug = !a.aberta ? '' : p >= 5 ? 'Crítica' : p >= 3 ? 'Alta' : p >= 1 ? 'Média' : 'Baixa';
+    a.urg = !a.aberta ? '' : (URG.includes(a.urgencia) ? a.urgencia : a.urgSug);
+    a.urgManual = a.aberta && URG.includes(a.urgencia);
+  });
+  X = base;
+}
+const urgRank = u => { const i = URG.indexOf(u); return i < 0 ? 9 : i; };
+const urgTag = a => a.urg ? `<span class="ub ${a.urgManual ? 'm' : ''}" style="${PASTEL[a.urg] || ''}" title="${a.urgManual ? 'Definida manualmente' : 'Sugerida pelo sistema (' + a.pontos + ' pts)'}">${a.urg}</span>` : '';
+const stTag = a => { const s = a.atrasada ? 'Atrasada' : (a.status || 'Não iniciada');
+  return `<span class="st" style="${PASTEL[s] || PASTEL['Não iniciada']}">${esc(s)}${a.atrasada ? ' · ' + a.diasAtraso + 'd' : ''}</span>` +
+    (a.bloqueada ? ` <span class="lock" title="Aguardando: ${esc(a.pendentes.join(', '))}">🔒 Aguardando ${esc(a.pendentes.join(', '))}</span>` : ''); };
+
+const ehDec = a => a.aberta && a.tipo === 'Decisão';
+const tagDec = a => ehDec(a) ? ' <span class="tdec">Decisão</span>' : '';
+function filtrar(lista) {
+  const r = $('fResp').value, p = $('fProj').value, f = $('fFase').value, s = $('fStatus').value, u = $('fUrg').value;
+  return lista.filter(a => (!r || a.responsavel === r) && (!p || a.projeto === p) && (!f || a.fase === f) &&
+    (!u || a.urg === u) &&
+    (!s || (s === '__atr' ? a.atrasada : s === '__dec' ? ehDec(a) : s === '__blq' ? a.bloqueada : a.status === s)));
+}
+
+// ---------- dados ----------
+let nivel = '';
+function mostrarLogin(msg) { $('telaLogin').classList.remove('oculto'); $('lErro').textContent = msg || ''; $('lSenha').value = ''; setTimeout(() => $('lSenha').focus(), 50); }
+async function carregar() {
+  if (DEMO) {
+    try { const s = localStorage.getItem('gpDemo1'); DB = Object.assign({Reunioes:[], Clientes:[]}, s ? JSON.parse(s) : demoDados()); } catch { DB = demoDados(); }
+    render(); return;
+  }
+  if (!senha) return mostrarLogin();
+  $('modo').textContent = 'Carregando…';
+  try {
+    let r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op:'ler', senha})}); let j = await r.json();
+    if (!j.ok) { if (/senha/i.test(j.erro)) { sair(); return mostrarLogin('Senha incorreta ou alterada.'); } throw new Error(j.erro); }
+    nivel = j.nivel || 'ler';
+    $('telaLogin').classList.add('oculto');
+    DB = Object.assign({Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}, j.data); render();
+  } catch (e) { toast('Erro ao carregar: ' + e.message); }
+  atualizarModo();
+}
+$('formLogin').onsubmit = async ev => {
+  ev.preventDefault();
+  const s = $('lSenha').value.trim(); if (!s) { $('lErro').textContent = 'Digite a senha.'; return; }
+  $('lErro').textContent = 'Verificando…';
+  try {
+    const r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op:'verificar', senha:s})}); const j = await r.json();
+    if (!j.ok) { $('lErro').textContent = j.erro === 'Senha incorreta' ? 'Senha incorreta (atenção a maiúsculas e espaços).' : j.erro; return; }
+    senha = s; nivel = j.nivel; try { localStorage.setItem('gpSenha', s); } catch {}
+    $('lErro').textContent = ''; carregar();
+  } catch (e) { $('lErro').textContent = 'Não foi possível conectar: ' + e.message; }
+};
+
+async function enviar(op, aba, extra) {
+  if (DEMO) {
+    const k = aba === 'Responsaveis' ? 'nome' : aba === 'Config' ? 'chave' : 'id';
+    if (op === 'salvar') {
+      const reg = extra.registro;
+      if (!reg[k]) { const pre = aba === 'Projetos' ? 'P' : aba === 'Reunioes' ? 'R' : aba === 'Clientes' ? 'C' : 'A';
+        reg[k] = pre + (Math.max(0, ...DB[aba].map(x => +(String(x.id).match(/\d+$/) || [0])[0])) + 1); }
+      const i = DB[aba].findIndex(x => x[k] === reg[k]);
+      if (i >= 0 && aba === 'Projetos' && DB[aba][i].nome !== reg.nome) for (const n of ['Acoes','Reunioes']) DB[n].forEach(x => { if (x.projeto === DB[aba][i].nome) x.projeto = reg.nome; });
+      if (i >= 0) DB[aba][i] = {...DB[aba][i], ...reg}; else DB[aba].push(reg);
+    } else DB[aba] = DB[aba].filter(x => x[k] !== extra.chave);
+    try { localStorage.setItem('gpDemo1', JSON.stringify(DB)); } catch {}
+    render(); return true;
+  }
+  try {
+    const r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op, aba, senha, ...extra})});
+    const j = await r.json();
+    if (!j.ok) { toast(j.erro); if (/senha/i.test(j.erro)) sair(); return false; }
+    DB = Object.assign({Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}, j.data); render(); return true;
+  } catch (e) { toast('Erro ao salvar: ' + e.message); return false; }
+}
+
+// ---------- login ----------
+const podeEditar = () => DEMO || nivel === 'editar';
+function atualizarModo() {
+  $('modo').textContent = DEMO ? 'Modo demonstração' : (nivel === 'editar' ? 'Editando' : 'Somente leitura');
+  $('btnLogin').classList.toggle('oculto', DEMO);
+  $('btnLogin').textContent = 'Sair';
+  document.querySelectorAll('.edit').forEach(b => b.classList.toggle('oculto', !podeEditar()));
+  document.querySelectorAll('.mbox input:not([type=hidden]), .mbox select, .mbox textarea').forEach(el => el.disabled = !podeEditar());
+}
+function sair() { projAtual = ''; rIdx = 0; irPara('projetos'); senha = ''; nivel = ''; DB = {Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}; try { localStorage.removeItem('gpSenha'); } catch {} atualizarModo(); }
+$('btnLogin').onclick = () => { sair(); render(); mostrarLogin(); };
+
+// ---------- render ----------
+function opcoes(sel, itens, todos) {
+  const v = sel.value;
+  sel.innerHTML = (todos !== undefined ? `<option value="">${esc(todos)}</option>` : '') +
+    itens.map(i => Array.isArray(i) ? i : [i, i]).map(([val, txt]) => `<option value="${esc(val)}">${esc(txt)}</option>`).join('');
+  if ([...sel.options].some(o => o.value === v)) sel.value = v;
+}
+const ordena = arr => [...new Set(arr.filter(Boolean))].sort((a,b) => a.localeCompare(b,'pt-BR'));
+const nomesResp = () => ordena([...DB.Responsaveis.map(r => r.nome), ...DB.Acoes.map(a => a.responsavel)]);
+const nomesProj = () => ordena([...DB.Projetos.map(p => p.nome), ...DB.Acoes.map(a => a.projeto)]);
+
+function render() {
+  enriquecerTudo();
+  // marca
+  const emp = cfg('empresa'), tit = cfg('titulo') || 'Gestão de Projetos', logo = cfg('logo_url');
+  $('empresa').textContent = emp || tit; $('titulo').textContent = emp ? tit : '';
+  document.title = (emp ? emp + ' · ' : '') + tit;
+  $('logo').src = /^https:\/\//.test(logo) ? logo : 'logo.svg'; $('logo').classList.remove('oculto'); $('empresa').textContent = logo ? emp : ''; $('titulo').textContent = logo ? tit : '';
+  // listas
+  const R = nomesResp(), P = nomesProj();
+  opcoes($('fResp'), R, 'Todos'); opcoes($('fProj'), P, 'Todos'); opcoes($('fFase'), FASES, 'Todas');
+  opcoes($('fStatus'), [['__atr','Atrasadas'], ['__dec','Decisões pendentes'], ['__blq','Aguardando ação anterior'], ...STATUS], 'Todos');
+  opcoes($('fUrg'), URG, 'Todas');
+  opcoes($('a_responsavel'), R, 'Selecione…'); opcoes($('a_projeto'), P, 'Selecione…');
+  opcoes($('a_fase'), FASES, 'Selecione…'); opcoes($('a_status'), STATUS);
+  opcoes($('p_gerente'), R, '—'); opcoes($('p_status'), PROJ_ST); opcoes($('p_cliente'), (DB.Clientes || []).map(c => c.nome), 'Projeto próprio');
+  opcoes($('gProj'), P);
+  if ($('fProj').value) $('gProj').value = $('fProj').value;
+
+  $('abaImpl').classList.toggle('oculto', cfg('implantacao') === 'concluida');
+  if (!$('t-implantacao').classList.contains('oculto')) renderImpl();
+  const F = filtrar(X);
+  renderRespCards(); renderTabela(F); renderCartoes(); renderProjetos(); renderChips(); if (projAtual) renderProjeto(); renderReuniao();
+  renderResp(); renderClientes();
+  rotular();
+  atualizarModo();
+}
+
+function barra(v, cor) { return `<div class="bar"><div style="width:${Math.round(v*100)}%;background:${cor}"></div></div>`; }
+function blocoAgg(L) {
+  const val = L.filter(a => a.status !== 'Cancelada');
+  const c = val.filter(a => a.status === 'Concluída').length;
+  const av = val.length ? val.reduce((s, a) => s + a.av, 0) / val.length : 0;
+  const prev = val.reduce((s, a) => s + a.prev, 0), real = val.reduce((s, a) => s + a.real, 0);
+  return {t: val.length, c, ab: val.filter(a => a.aberta).length, at: val.filter(a => a.atrasada).length, av, prev, real};
+}
+
+function renderRespCards() {
+  const sel = $('fResp').value, ab = X.filter(a => a.aberta);
+  const R = nomesResp().map(n => { const L = ab.filter(a => a.responsavel === n); return [n, L.length, L.filter(a => a.atrasada).length]; })
+    .sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0],'pt-BR'));
+  const atrT = ab.filter(a => a.atrasada).length;
+  $('respCards').innerHTML = `<button class="rc ${sel ? '' : 'on'}" data-rc=""><b>Todos</b><span class="n">${ab.length}</span><span class="small"> em aberto${atrT ? ` · <span class="alerta">${atrT} atrasada(s)</span>` : ''}</span></button>` +
+    R.map(([n, t, at]) => `<button class="rc ${sel === n ? 'on' : ''}" data-rc="${esc(n)}"><b>${esc(n)}</b><span class="n">${t}</span><span class="small"> em aberto${at ? ` · <span class="alerta">${at} atrasada(s)</span>` : ''}</span></button>`).join('');
+}
+
+function renderTabela(F) {
+  const q = $('busca').value.trim().toLowerCase();
+  const todas = $('aTodas').checked;
+  const L = F.filter(a => (todas || a.aberta) && (!q || (a.acao + ' ' + a.contramedida).toLowerCase().includes(q)))
+    .sort((a,b) => urgRank(a.urg) - urgRank(b.urg) || b.diasAtraso - a.diasAtraso || String(a.vigente).localeCompare(String(b.vigente)));
+  $('tabAcoes').innerHTML = L.length ? `<table><tr><th>Ação</th><th>Urgência</th><th>Responsável</th><th>Projeto</th><th>Prazo</th><th>Status</th></tr>` +
+    L.map(a => `<tr class="click ${a.atrasada ? 'atr' : ''}" data-acao="${esc(a.id)}"><td>${esc(a.acao)}${tagDec(a)}<br><span class="small">${esc(a.id)} · ${esc(a.fase || 'sem fase')}</span></td>
+      <td>${urgTag(a)}</td><td>${esc(a.responsavel)}</td><td>${esc(a.projeto)}</td>
+      <td>${fd(a.vigente)}${a.replanejada ? '<br><span class="small">replanejada</span>' : ''}</td><td>${stTag(a)}</td></tr>`).join('') + '</table>'
+    : '<div class="vazio">Nenhuma ação com esses filtros.</div>';
+}
+
+function renderGantt() {
+  const pid = $('gProj').value, comConc = $('gConc').checked;
+  const r = '', f = '';
+  const A = X.filter(a => a.projeto === pid && a.status !== 'Cancelada' && (comConc || a.aberta) &&
+    (!r || a.responsavel === r) && (!f || a.fase === f) && pd(a.inicio) && pd(a.vigente));
+  if (!pid || !A.length) { $('gantt').innerHTML = '<div class="vazio">Sem ações com datas para este projeto' + (comConc ? '' : ' (marque "mostrar concluídas" para ver o histórico)') + '.</div>'; return; }
+  let ini = new Date(Math.min(...A.map(a => pd(a.inicio)), HOJE));
+  let fim = new Date(Math.max(...A.map(a => Math.max(pd(a.vigente), pd(a.prazo) || 0)), HOJE));
+  ini = new Date(ini.getFullYear(), ini.getMonth(), 1); fim = new Date(fim.getFullYear(), fim.getMonth() + 1, 0);
+  const tot = dias(ini, fim) + 1, x = d => (dias(ini, d) / tot * 100).toFixed(3) + '%';
+  let meses = '';
+  for (let m = new Date(ini); m <= fim; m = new Date(m.getFullYear(), m.getMonth() + 1, 1))
+    meses += `<div class="gm" style="left:${x(m)}">${m.toLocaleDateString('pt-BR', {month:'short', year:'2-digit'})}</div>`;
+  const grade = meses.replace(/>[^<]*</g, '><'), hoje = `<div class="ghoje" style="left:${x(HOJE)}"></div>`;
+  let html = `<div class="gantt"><div class="gh"><div class="gl"><b>Ação</b></div><div class="gt">${meses}${hoje}</div></div>`;
+  [...FASES, ''].forEach(fase => {
+    const L = A.filter(a => fase ? a.fase === fase : !FASES.includes(a.fase)).sort((a,b) => pd(a.inicio) - pd(b.inicio));
+    if (!L.length) return;
+    html += `<div class="gf"><div class="gl">${esc(fase || 'Sem fase')}</div><div class="gt">${grade}${hoje}</div></div>`;
+    html += L.map(a => {
+      const di = pd(a.inicio), dv = pd(a.vigente), dp = pd(a.prazo);
+      const larg = Math.max(dias(di, dv) + 1, 1) / tot * 100;
+      const cor = a.atrasada ? COR.Atrasada : (COR[a.status] || COR['Não iniciada']);
+      const orig = a.replanejada && dp ? `<div class="go" style="left:${x(dp)}" title="Prazo original: ${fd(a.prazo)}"></div>` : '';
+      return `<div class="gr"><div class="gl">${a.urg ? `<span class="dot" style="background:${URG_COR[a.urg]}" title="Urgência ${a.urg}"></span>` : ''}${a.bloqueada ? '🔒 ' : ''}${esc(a.acao)}
+        <span class="small">${esc(a.responsavel)} · ${Math.round(a.av*100)}%${a.atrasada ? ' · <span class="alerta">' + a.diasAtraso + 'd atraso</span>' : ''}</span></div>
+        <div class="gt">${grade}${hoje}${orig}<div class="gb" data-acao="${esc(a.id)}" style="left:${x(di)};width:${larg.toFixed(3)}%;background:${cor}"
+        title="${esc(a.acao)} — ${fd(a.inicio)} a ${fd(a.vigente)} — ${Math.round(a.av*100)}%"><i style="width:${Math.round(a.av*100)}%"></i></div></div></div>`;
+    }).join('');
+  });
+  $('gantt').innerHTML = html + '</div>';
+  requestAnimationFrame(() => { const box = $('gantt'), hj = $('gantt').querySelector('.ghoje');
+    if (hj && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, hj.getBoundingClientRect().left - box.getBoundingClientRect().left - box.clientWidth / 2); });
+}
+
+// ---------- configurações ----------
+function preencherConfig() { ['empresa','titulo','logo_url','hora_email'].forEach(k => $('c_' + k).value = cfg(k)); }
+$('btnSalvarCfg').onclick = async () => {
+  const desc = {empresa:'Nome exibido no topo do dash', titulo:'Subtítulo exibido ao lado do nome da empresa', logo_url:'Link público da imagem da logo', hora_email:'Horário do e-mail diário'};
+  for (const k of ['empresa','titulo','logo_url','hora_email']) {
+    const v = $('c_' + k).value.trim();
+    if (v === cfg(k)) continue;
+    if (k === 'logo_url' && v && !/^https:\/\//.test(v)) return toast('O link da logo deve começar com https://');
+    if (!(await enviar('salvar', 'Config', {registro: {chave: k, valor: v, descricao: desc[k]}}))) return;
+  }
+  toast('Dados da empresa salvos');
+};
+function renderResp() {
+  const L = [...DB.Responsaveis].sort((a,b) => String(a.nome).localeCompare(String(b.nome),'pt-BR'));
+  $('tabResp').innerHTML = L.length ? `<table><tr><th>Nome</th><th>E-mail</th><th>Área</th><th class="num">Ações em aberto</th></tr>` +
+    L.map(r => `<tr class="click" data-resp-edit="${esc(r.nome)}"><td>${esc(r.nome)}</td><td>${esc(r.email)}</td><td>${esc(r.area)}</td>
+      <td class="num">${X.filter(a => a.responsavel === r.nome && a.aberta).length}</td></tr>`).join('') + '</table>'
+    : '<div class="vazio">Nenhum responsável cadastrado.</div>';
+}
+function abrirResp(nome) {
+  const r = DB.Responsaveis.find(x => x.nome === nome) || {};
+  ['nome','email','area'].forEach(k => $('r_' + k).value = r[k] || '');
+  $('r_nome').readOnly = !!nome;
+  $('mRespTit').textContent = nome ? 'Editar responsável' : 'Novo responsável';
+  $('r_info').textContent = nome ? 'O nome não pode ser alterado porque identifica as ações da pessoa.' : '';
+  $('btnExcluirResp').style.display = nome ? '' : 'none';
+  $('mResp').dataset.novo = nome ? '' : '1';
+  $('mResp').classList.add('on');
+}
+$('btnNovoResp').onclick = () => abrirResp('');
+$('btnSalvarResp').onclick = async () => {
+  const r = {nome: $('r_nome').value.trim(), email: $('r_email').value.trim(), area: $('r_area').value.trim()};
+  if (!r.nome) return toast('Preencha o nome');
+  if ($('mResp').dataset.novo && DB.Responsaveis.some(x => x.nome.toLowerCase() === r.nome.toLowerCase())) return toast('Já existe um responsável com esse nome');
+  if (await enviar('salvar', 'Responsaveis', {registro: r})) { fechar(); toast('Responsável salvo'); }
+};
+$('btnExcluirResp').onclick = async () => {
+  const n = $('r_nome').value, q = X.filter(a => a.responsavel === n).length;
+  if (q) return toast(`${n} tem ${q} ação(ões). Passe para outra pessoa antes de remover.`);
+  if (!confirm(`Remover ${n}?`)) return;
+  if (await enviar('excluir', 'Responsaveis', {chave: n})) { fechar(); toast('Responsável removido'); }
+};
+
+function rotular() { // rótulos das colunas para o modo cartão no celular
+  document.querySelectorAll('.box table').forEach(t => {
+    const ths = [...t.querySelectorAll('tr:first-child th')].map(th => th.textContent);
+    t.querySelectorAll('tr').forEach(tr => [...tr.children].forEach((td, i) => { if (td.tagName === 'TD' && !td.dataset.l) { td.dataset.l = ths[i] || ''; td.innerHTML = '<span class="v">' + td.innerHTML + '</span>'; } }));
+  });
+}
+// ---------- agenda ----------
+let semOff = 0;
+const DIAS = ['dom','seg','ter','qua','qui','sex','sáb'];
+function inicioSemana(off) { const d = new Date(HOJE); const w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w + off * 7); return d; }
+const reuOrd = (a, b) => String(a.data).localeCompare(String(b.data)) || String(a.hora).localeCompare(String(b.hora));
+function renderAgenda() {
+  const ini = inicioSemana(semOff), dias = [...Array(7)].map((_, i) => { const d = new Date(ini); d.setDate(d.getDate() + i); return d; });
+  const R = (DB.Reunioes || []).filter(x => x.data);
+  const doDia = d => R.filter(x => x.data === iso(d)).sort(reuOrd);
+  const fds = doDia(dias[5]).length || doDia(dias[6]).length;
+  const vis = fds ? dias : dias.slice(0, 5);
+  const fim = vis[vis.length - 1];
+  $('semTxt').textContent = semOff === 0 ? 'Esta semana' : `Semana de ${ini.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'})} a ${fim.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'})}`;
+  $('semana').className = 'semana' + (fds ? ' fds' : '');
+  $('semana').innerHTML = vis.map(d => { const L = doDia(d), hoje = iso(d) === iso(HOJE);
+    return `<div class="dia ${hoje ? 'hoje' : ''} ${L.length ? '' : 'vazio-m'}"><h4>${DIAS[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}${hoje ? ' · hoje' : ''}</h4>
+      ${L.map(x => `<div class="reu" data-reu="${esc(x.id)}"><b>${esc(x.hora || '--:--')}</b> ${esc(x.assunto)}${x.pauta ? ' <span title="Tem pauta">📋</span>' : ''}${x.agenda === 'Sim' ? ' <span title="Na agenda Google">📅</span>' : ''}${x.projeto ? `<span class="small">${esc(x.projeto)}</span>` : ''}${x.local ? `<span class="small">📍 ${esc(x.local)}</span>` : ''}</div>`).join('') || '<span class="small">—</span>'}</div>`; }).join('');
+  if (!vis.some(d => doDia(d).length)) $('semana').innerHTML += '';
+}
+function proxReuniao(proj) {
+  const agora = iso(HOJE);
+  return (DB.Reunioes || []).filter(x => x.projeto === proj && x.data >= agora).sort(reuOrd)[0];
+}
+function abrirReu(id) {
+  const x = (DB.Reunioes || []).find(r => r.id === id) || {data: iso(HOJE), projeto: $('fProj').value};
+  opcoes($('re_projeto'), nomesProj(), '—');
+  ['id','assunto','data','hora','projeto','local','participantes','pauta','ata'].forEach(k => $('re_' + k).value = x[k] || '');
+  $('re_agenda').checked = x.agenda === 'Sim';
+  $('mReuTit').textContent = id ? 'Reunião' : 'Nova reunião';
+  $('btnExcluirReu').style.display = id ? '' : 'none';
+  $('mReu').classList.add('on'); atualizarModo();
+}
+$('btnNovaReu').onclick = () => abrirReu('');
+$('semAnt').onclick = () => { semOff--; renderAgenda(); };
+$('semProx').onclick = () => { semOff++; renderAgenda(); };
+$('semHoje').onclick = () => { semOff = 0; renderAgenda(); };
+$('btnSalvarReu').onclick = async () => {
+  const x = {}; ['id','assunto','data','hora','projeto','local','participantes','pauta','ata'].forEach(k => x[k] = $('re_' + k).value.trim());
+  x.agenda = $('re_agenda').checked ? 'Sim' : '';
+  if (!x.assunto) return toast('Preencha o assunto');
+  if (!x.data) return toast('Preencha a data');
+  if (await enviar('salvar', 'Reunioes', {registro: x})) { fechar(); toast('Reunião salva'); }
+};
+$('btnExcluirReu').onclick = async () => {
+  if (!confirm('Excluir esta reunião?')) return;
+  if (await enviar('excluir', 'Reunioes', {chave: $('re_id').value})) { fechar(); toast('Reunião excluída'); }
+};
+
+// ---------- semáforo, página do projeto e modo reunião ----------
+let projAtual = '', rIdx = 0;
+function semaforo(nome) {
+  const A = X.filter(a => a.projeto === nome && a.aberta);
+  const crit = A.filter(a => a.urg === 'Crítica' || (a.semContra && a.diasAtraso > 7)), atr = A.filter(a => a.atrasada);
+  const prox = A.filter(a => pd(a.vigente) && !a.atrasada).sort((a,b) => pd(a.vigente) - pd(b.vigente))[0];
+  if (crit.length) { const a = crit.sort((x,y) => y.diasAtraso - x.diasAtraso)[0];
+    return {cor:'vermelho', txt:'Crítico', frase: a.atrasada ? `${a.acao}: ${a.diasAtraso} dias de atraso` : `${a.acao}: ação crítica`}; }
+  if (atr.length) { const a = atr[0];
+    return {cor:'amarelo', txt:'Atenção', frase: a.novo_prazo ? `${a.acao} replanejada · ${fd(a.novo_prazo).slice(0,5)}` : `${a.acao}: ${a.diasAtraso} dias de atraso`}; }
+  return {cor:'verde', txt:'No ritmo', frase: prox ? `Próxima entrega: ${prox.acao} · ${fd(prox.vigente).slice(0,5)}` : (A.length ? 'Em dia' : 'Sem ações em aberto')};
+}
+const ordSem = n => ({vermelho:0, amarelo:1, verde:2})[semaforo(n).cor];
+const item = (a, extra) => `<div class="li" data-acao="${esc(a.id)}">${a.urg ? `<span class="dot" style="background:${URG_COR[a.urg]}"></span>` : ''}${esc(a.acao)}<span class="small">${a.responsavel ? esc(a.responsavel) + ' · ' : ''}${extra}</span></div>`;
+const vazio = t => `<div class="vazio">${t}</div>`;
+function abrirProjeto(nome) { projAtual = nome; renderProjeto(); irPara('projeto'); }
+function renderProjeto() {
+  const p = DB.Projetos.find(x => x.nome === projAtual) || {nome: projAtual};
+  const A = X.filter(a => a.projeto === projAtual), v = blocoAgg(A), s = semaforo(projAtual);
+  const di = pd(p.inicio), df = pd(p.fim);
+  const tempo = di && df && df > di ? Math.max(0, Math.min(1, dias(di, HOJE) / dias(di, df))) : null;
+  $('pTopo').innerHTML = `<h2><span class="sem ${s.cor}"></span>${esc(p.nome)} <span class="small">${esc(p.status || '')}${p.gerente ? ' · ' + esc(p.gerente) : ''}</span>
+      <span style="flex:1"></span><button class="edit" data-proj-edit="${esc(p.id || '')}">Editar projeto</button><button class="pri edit" id="btnAcaoProj">+ Nova ação</button></h2>
+    <div class="lin2"><span>Executado</span>${barra(v.av, 'var(--azul)')}<b>${Math.round(v.av*100)}%</b></div>
+    ${tempo !== null ? `<div class="lin2"><span>Prazo decorrido</span>${barra(tempo, 'var(--ouro)')}<b>${Math.round(tempo*100)}%</b></div>` : ''}
+    <div class="small" style="margin-top:8px">${v.c} de ${v.t} ações concluídas${v.prev ? ` · financeiro ${brl(v.real)} de ${brl(v.prev)}` : ''}${di ? ` · ${fd(p.inicio)} a ${fd(p.fim)}` : ''}</div>`;
+  $('btnAcaoProj') && ($('btnAcaoProj').onclick = () => { abrirAcao(''); $('a_projeto').value = projAtual; montarDeps('', projAtual, []); });
+  const at = A.filter(a => a.atrasada || (a.aberta && a.urg === 'Crítica') || (a.bloqueada && pd(a.inicio) && pd(a.inicio) <= HOJE)).sort((a,b) => urgRank(a.urg) - urgRank(b.urg) || b.diasAtraso - a.diasAtraso);
+  $('pAtencao').innerHTML = at.map(a => item(a, a.atrasada ? `<span class="alerta">${a.diasAtraso}d de atraso</span>${a.semContra ? ' · sem contramedida' : ''}` : a.bloqueada ? '🔒 aguardando ' + esc(a.pendentes.join(', ')) : 'crítica')).join('') || vazio('Nada pendente. 👏');
+  const px = A.filter(a => a.aberta && !a.atrasada && a.ate !== null && a.ate <= 30).sort((a,b) => a.ate - b.ate);
+  $('pProx').innerHTML = px.map(a => item(a, `${fd(a.vigente)}${a.ate === 0 ? ' · hoje' : ' · em ' + a.ate + 'd'}`)).join('') || vazio('Nada vence nos próximos 30 dias.');
+  const lim = new Date(HOJE); lim.setDate(lim.getDate() - 30);
+  const cc = A.filter(a => a.status === 'Concluída' && pd(a.concluida_em) && pd(a.concluida_em) >= lim).sort((a,b) => String(b.concluida_em).localeCompare(String(a.concluida_em)));
+  $('pConc').innerHTML = cc.map(a => item(a, 'em ' + fd(a.concluida_em))).join('') || vazio('Nada concluído nos últimos 30 dias.');
+  opcoes($('gProj'), [projAtual]); $('gProj').value = projAtual;
+  renderGantt();
+}
+function projetosReuniao() { return [...DB.Projetos].sort((a,b) => ordSem(a.nome) - ordSem(b.nome) || String(a.nome).localeCompare(String(b.nome),'pt-BR')); }
+function renderReuniao() {
+  const L = projetosReuniao();
+  if (!L.length) { $('rConteudo').innerHTML = vazio('Nenhum projeto cadastrado.'); $('rPos').textContent = ''; return; }
+  rIdx = Math.max(0, Math.min(rIdx, L.length - 1));
+  const p = L[rIdx], A = X.filter(a => a.projeto === p.nome), v = blocoAgg(A), s = semaforo(p.nome);
+  $('rPos').textContent = `Projeto ${rIdx + 1} de ${L.length}`;
+  const dcs = A.filter(ehDec), dec = A.filter(a => !ehDec(a) && (a.atrasada || (a.aberta && a.urg === 'Crítica'))).sort((a,b) => urgRank(a.urg) - urgRank(b.urg) || b.diasAtraso - a.diasAtraso);
+  const ven = A.filter(a => a.aberta && !ehDec(a) && !dec.includes(a) && !a.atrasada && a.ate !== null && a.ate <= 7).sort((a,b) => a.ate - b.ate);
+  const lim = new Date(HOJE); lim.setDate(lim.getDate() - 7);
+  const con = A.filter(a => a.status === 'Concluída' && pd(a.concluida_em) && pd(a.concluida_em) >= lim);
+  const reu = proxReuniao(p.nome), ult = DB.Reunioes.filter(x => x.projeto === p.nome && x.data <= iso(HOJE)).sort(reuOrd).reverse().slice(0, 3);
+  $('rConteudo').innerHTML = `<div class="ptopo"><div class="rtopo"><h2><span class="sem ${s.cor}"></span>${esc(p.nome)}</h2><span class="pct">${Math.round(v.av*100)}%</span></div>
+      ${barra(v.av, 'var(--azul)')}<div class="small" style="margin-top:6px">${s.txt} · ${v.c} de ${v.t} ações concluídas${reu ? ` · próxima reunião ${fd(reu.data).slice(0,5)}${reu.hora ? ' ' + esc(reu.hora) : ''}` : ''}</div></div>
+    <div class="quatro">
+      <div class="box"><h2>Para decidir (${dcs.length})</h2>${dcs.map(a => item(a, (a.vigente ? fd(a.vigente) : 'sem prazo') + (a.observacao ? '<br>' + esc(a.observacao) : ''))).join('') || vazio('Nada a decidir.')}</div>
+      <div class="box"><h2>Atrasado ou crítico (${dec.length})</h2>${dec.map(a => item(a, `<span class="alerta">${a.diasAtraso ? a.diasAtraso + 'd de atraso' : 'crítica'}</span> · ${a.semContra ? '<b>sem contramedida</b>' : esc(a.contramedida || '')}`)).join('') || vazio('Nada atrasado.')}</div>
+      <div class="box"><h2>Vence nos próximos 7 dias</h2>${ven.map(a => item(a, fd(a.vigente) + (a.bloqueada ? ' · 🔒 aguardando ' + esc(a.pendentes.join(', ')) : ''))).join('') || vazio('Nada vence esta semana.')}</div>
+      <div class="box"><h2 class="h-ok">Concluído na última semana</h2>${con.map(a => item(a, 'em ' + fd(a.concluida_em))).join('') || vazio('Nada concluído na última semana.')}</div>
+    </div>
+    <p class="hb" style="margin:0 0 14px"><button class="pri edit" id="rNova">+ Encaminhamento</button><button class="edit" id="rAta">Registrar reunião de hoje</button></p>
+    <div class="box"><h2>Últimas reuniões</h2>${ult.map(x => `<div class="li" data-reu="${esc(x.id)}"><b>${fd(x.data)}</b> · ${esc(x.assunto)}<span class="small ata">${esc(x.ata || 'Sem anotações')}</span></div>`).join('') || vazio('Nenhuma reunião registrada.')}</div>`;
+  $('rNova').onclick = () => { abrirAcao(''); $('a_projeto').value = p.nome; montarDeps('', p.nome, []); };
+  $('rAta').onclick = () => { const h = DB.Reunioes.find(x => x.projeto === p.nome && x.data === iso(HOJE)); abrirReu(h ? h.id : ''); if (!h) { $('re_projeto').value = p.nome; $('re_assunto').value = 'Reunião ' + p.nome; } $('re_ata').focus(); };
+  atualizarModo();
+}
+$('rAnt').onclick = () => { rIdx--; if (rIdx < 0) rIdx = projetosReuniao().length - 1; renderReuniao(); };
+$('rProx').onclick = () => { rIdx++; if (rIdx >= projetosReuniao().length) rIdx = 0; renderReuniao(); };
+$('rCheia').onclick = () => { const on = document.body.classList.toggle('cheia'); $('rCheia').textContent = on ? '✕ Sair da tela cheia' : '⛶ Tela cheia';
+  try { if (on) document.documentElement.requestFullscreen(); else if (document.fullscreenElement) document.exitFullscreen(); } catch {} };
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('cheia')) { document.body.classList.remove('cheia'); $('rCheia').textContent = '⛶ Tela cheia'; } });
+document.addEventListener('keydown', e => { if ($('t-reuniao').classList.contains('oculto') || document.querySelector('.modal.on')) return;
+  if (e.key === 'ArrowRight') $('rProx').click(); if (e.key === 'ArrowLeft') $('rAnt').click(); });
+$('btnVoltar').onclick = () => irPara('projetos');
+// ---------- relatório ----------
+$('btnRelatorio').onclick = () => {
+  const emp = cfg('empresa') || 'Empresa', logo = cfg('logo_url') || new URL('logo.svg', location.href).href, P = DB.Projetos.filter(noAno);
+  const atr = X.filter(a => a.atrasada).sort((a,b) => b.diasAtraso - a.diasAtraso);
+  const lim = new Date(HOJE); lim.setDate(lim.getDate() + 30);
+  const prox = X.filter(a => a.aberta && !a.atrasada && a.vigente && pd(a.vigente) <= lim).sort((a,b) => String(a.vigente).localeCompare(String(b.vigente)));
+  const reu = DB.Reunioes.filter(r => r.data >= iso(HOJE)).sort((a,b) => (a.data + a.hora).localeCompare(b.data + b.hora)).slice(0, 8);
+  const linhaInv = p => { const v = blocoAgg(X.filter(a => a.projeto === p.nome)), s = semaforo(p.nome);
+    return `<tr><td><span class="d ${s.cor}"></span>${esc(p.nome)}<br><small>${esc(p.gerente || '')} · ${fd(p.inicio)} a ${fd(p.fim)}</small></td><td>${esc(p.status)}</td>
+      <td class="n">${Math.round(v.av*100)}%</td><td class="n">${v.at || '—'}</td></tr>`; };
+  const tab = (cab, linhas, vazio) => linhas.length ? `<table><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr>${linhas.join('')}</table>` : `<p class="v">${vazio}</p>`;
+  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório ${esc(emp)} ${fd(iso(HOJE))}</title><style>
+    body{font-family:Arial,sans-serif;color:#1f2a37;margin:32px;font-size:12px}header{display:flex;align-items:center;gap:16px;border-bottom:3px solid #159DAD;padding-bottom:12px;margin-bottom:18px}
+    header img{height:56px}h1{font-size:20px;color:#163653;margin:0}h2{font-size:14px;color:#163653;margin:22px 0 8px;border-left:4px solid #159DAD;padding-left:8px}
+    .k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.k div{border:1px solid #e9e1d3;border-radius:12px;padding:10px}.k b{display:block;font-size:18px;color:#163653}.k span{color:#6b6458;font-size:11px}
+    table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;color:#6b6458;border-bottom:2px solid #e9e1d3;padding:6px}td{padding:6px;border-bottom:1px solid #eee;vertical-align:top}
+    td.n{white-space:nowrap}small{color:#6b6458}.d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.d.vermelho{background:#d92d20}.d.amarelo{background:#eab308}.d.verde{background:#1a9b5b}
+    .r{color:#d92d20;font-weight:bold}.v{color:#6b6458}footer{margin-top:28px;color:#6b6458;font-size:10px;border-top:1px solid #e9e1d3;padding-top:8px}
+    .bt{position:fixed;top:12px;right:12px}@media print{.bt{display:none}body{margin:12mm}}</style></head><body>
+    <button class="bt" onclick="print()">Imprimir / salvar em PDF</button>
+    <header>${logo ? `<img src="${esc(logo)}" alt="">` : ''}<div><h1>${esc(emp)} · Relatório de projetos</h1><small>${anoSel} · emitido em ${fd(iso(HOJE))}</small></div></header>
+    <div class="k"><div><span>Projetos em ${anoSel}</span><b>${P.length}</b></div><div><span>Ações concluídas</span><b>${X.filter(a => a.status === 'Concluída').length} de ${X.length}</b></div><div><span>Atrasadas</span><b>${atr.length}</b></div><div><span>Decisões pendentes</span><b>${X.filter(ehDec).length}</b></div></div>
+    <h2>Projetos</h2>${tab(['Projeto','Situação','Ações executadas','Atrasadas'], P.map(linhaInv), 'Nenhum projeto cadastrado.')}
+    <h2>Ações atrasadas (${atr.length})</h2>${tab(['Ação','Responsável','Projeto','Prazo','Atraso'], atr.map(a => `<tr><td>${esc(a.acao)}</td><td>${esc(a.responsavel)}</td><td>${esc(a.projeto)}</td><td>${fd(a.vigente)}</td><td class="r">${a.diasAtraso} dia(s)</td></tr>`), 'Nenhuma ação atrasada.')}
+    <h2>Próximos 30 dias (${prox.length})</h2>${tab(['Ação','Responsável','Projeto','Prazo'], prox.map(a => `<tr><td>${esc(a.acao)}</td><td>${esc(a.responsavel)}</td><td>${esc(a.projeto)}</td><td>${fd(a.vigente)}</td></tr>`), 'Nenhum prazo nos próximos 30 dias.')}
+    <h2>Próximas reuniões</h2>${tab(['Data','Assunto','Local','Pauta'], reu.map(r => `<tr><td>${fd(r.data)} ${esc(r.hora || '')}</td><td>${esc(r.assunto)}</td><td>${esc(r.local || '')}</td><td>${esc(r.pauta || '').replace(/\n/g,'<br>')}</td></tr>`), 'Nenhuma reunião marcada.')}
+    <footer>${esc(emp)} · Gerado pelo painel de gestão de projetos</footer></body></html>`;
+  const w = window.open('', '_blank'); if (!w) return toast('Permita pop-ups para gerar o relatório'); w.document.write(html); w.document.close();
+};
+$('btnLinha').onclick = () => { const h = $('linhaBox').classList.toggle('oculto'); $('btnLinha').textContent = 'Linha do tempo ' + (h ? '▾' : '▴'); if (!h) renderGantt(); };
+$('btnCfg').onclick = () => irPara('config');
+$('aTodas').onchange = () => { renderTabela(filtrar(X)); rotular(); };
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('pc')) { e.preventDefault(); e.target.click(); } });
+
+function renderCartoes() {
+  renderAgenda();
+  const ab = X.filter(a => a.aberta);
+  const S = DB.Projetos.filter(noAno).map(p => semaforo(p.nome).cor), cnt = c => S.filter(x => x === c).length;
+  const anos = [...new Set(['2026','2027', ...DB.Projetos.flatMap(p => [String(p.inicio||'').slice(0,4), String(p.fim||'').slice(0,4)]).filter(a => a >= '2026')])].sort();
+  $('anos').innerHTML = '<span class="small">Ano:</span>' + anos.map(a => `<button class="${a === anoSel ? 'on' : ''}" data-ano="${a}">${a}</button>`).join('');
+  $('anos').querySelectorAll('button').forEach(b => b.onclick = () => { anoSel = b.dataset.ano; render(); });
+  const concAno = X.filter(a => a.status === 'Concluída' && String(a.concluida_em || a.novo_prazo || a.prazo || '').startsWith(anoSel)).length;
+  const prazoAno = X.filter(a => String(a.novo_prazo || a.prazo || '').startsWith(anoSel)).length;
+  const PA = DB.Projetos.filter(noAno);
+  { const atrN = X.filter(a => a.atrasada).length, abN = X.filter(a => a.aberta).length, cv = cnt('vermelho'), ca = cnt('amarelo'), cg = cnt('verde'), tot = cv + ca + cg || 1;
+    const arco = (v, off, cor) => `<circle cx="21" cy="21" r="15.9" fill="none" stroke="${cor}" stroke-width="6" stroke-dasharray="${v/tot*100} ${100 - v/tot*100}" stroke-dashoffset="${-off/tot*100}" transform="rotate(-90 21 21)"/>`;
+    $('resumo').innerHTML = `<h1 class="pag-tit">Gestão dos Projetos</h1><p class="pag-sub">Ações, prazos e responsáveis em ${fd(iso(HOJE))}</p><div class="kpis4">
+      <div class="kp"><div class="l">Projetos</div><div class="n">${PA.length}</div><div class="s">${PA.filter(p => p.status === 'Em andamento').length} em andamento</div></div>
+      <div class="kp"><div class="l">Ações</div><div class="n">${concAno} <small>/ ${X.length}</small></div><div class="s">concluídas · ${abN} em aberto${atrN ? ` · <b style="color:var(--atr)">${atrN} atrasada(s)</b>` : ''}</div></div>
+      ${(() => { const lim = new Date(HOJE); lim.setDate(lim.getDate() + 7); const P7 = X.filter(a => a.aberta && !a.atrasada && a.vigente && pd(a.vigente) <= lim), R7 = new Set(P7.map(a => a.responsavel)).size, RA = new Set(X.filter(a => a.atrasada).map(a => a.responsavel));
+        return `<div class="kp"><div class="l">Próximos 7 dias</div><div class="n">${P7.length} <small>prazo(s)</small></div><div class="s">${R7} responsável(is) envolvido(s)${RA.size ? ` · <b style="color:var(--atr)">${RA.size} com atraso</b>` : ''}</div></div>`; })()}
+      <div class="kp saude"><svg width="58" height="58" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#F1F5F9" stroke-width="6"/>${cv ? arco(cv, 0, '#DC2626') : ''}${ca ? arco(ca, cv, '#D97706') : ''}${cg ? arco(cg, cv + ca, '#16A34A') : ''}</svg>
+        <div><div class="l">Saúde da carteira</div><div class="lg"><span><i class="dt" style="background:#DC2626"></i>${cv} crítico(s)</span><span><i class="dt" style="background:#D97706"></i>${ca} em atenção</span><span><i class="dt" style="background:#16A34A"></i>${cg} no ritmo</span></div></div></div></div>`; }
+  const L = DB.Projetos.filter(noAno).sort((a,b) => ordSem(a.nome) - ordSem(b.nome) || String(a.nome).localeCompare(String(b.nome),'pt-BR'));
+  $('pcards').innerHTML = L.length ? L.map(p => {
+    const A = X.filter(a => a.projeto === p.nome), v = blocoAgg(A), s = semaforo(p.nome);
+    return `<div class="pc" data-proj="${esc(p.nome)}" role="button" tabindex="0"><div class="top"><h3><span class="sem ${s.cor}" title="${s.txt}"></span> ${esc(p.nome)}</h3><span class="pst">${esc(p.status)}</span></div>
+      <div class="big" style="font-size:20px">${Math.round(v.av*100)}% <span>das ações executadas</span></div>${barra(v.av, '')}
+      <div class="small" style="margin-top:6px">${p.gerente ? '👤 ' + esc(p.gerente) + ' · ' : ''}${X.filter(a => a.projeto === p.nome && a.aberta).length} ação(ões) em aberto</div>
+      ${fasesProj(A)}
+      <div class="ln ${s.cor === 'vermelho' ? 'alerta' : ''}">${esc(s.frase)}</div></div>`;
+  }).join('') : '<div class="vazio">Nenhum projeto cadastrado. Use "Gerenciar projetos".</div>';
+}
+
+function fasesProj(A) { return '<div class="fases">' + FASES.map(f => { const L = A.filter(a => a.fase === f && a.status !== 'Cancelada'), c = L.filter(a => a.status === 'Concluída').length; return `<div><span>${f}</span>${barra(L.length ? c / L.length : 0, 'var(--azul2)')}<b>${c}/${L.length}</b></div>`; }).join('') + '</div>'; }
+let anoSel = String(Math.max(2026, new Date().getFullYear()));
+function noAno(p) { const i = String(p.inicio || '').slice(0,4) || '0000', f = String(p.fim || '').slice(0,4) || '9999'; return i <= anoSel && f >= anoSel; }
+function renderProjetos() {
+  const L = [...DB.Projetos].sort((a,b) => String(a.nome).localeCompare(String(b.nome),'pt-BR'));
+  $('tabProj').innerHTML = L.length ? `<table><tr><th>Projeto</th><th>Gerente</th><th>Período</th><th>Status</th><th class="num">Ações</th><th class="num">Atrasadas</th><th class="num">Concluídas</th><th class="num">Avanço físico</th><th class="num">Financeiro</th></tr>` +
+    L.map(p => { const v = blocoAgg(X.filter(a => a.projeto === p.nome));
+      return `<tr class="click" data-proj-edit="${esc(p.id)}"><td>${esc(p.nome)}</td><td>${esc(p.gerente)}</td><td>${fd(p.inicio)} – ${fd(p.fim)}</td><td>${esc(p.status)}</td>
+        <td class="num">${v.t}</td><td class="num ${v.at ? 'alerta' : ''}">${v.at}</td><td class="num">${pct(v.c, v.t)}%</td><td class="num">${Math.round(v.av*100)}%</td>
+        <td class="num">${v.prev ? brl(v.real) + ' / ' + brl(v.prev) : '—'}</td></tr>`; }).join('') + '</table>'
+    : '<div class="vazio">Nenhum projeto cadastrado.</div>';
+}
+
+// ---------- clientes ----------
+const KC = ['id','nome','contato','telefone','email','sistema','situacao','valor_implantacao','mensalidade','dia_vencimento','inicio','observacao'];
+function renderClientes() {
+  const C = DB.Clientes || [], at = C.filter(c => ['Contratado','Em manutenção'].includes(c.situacao)), pr = C.filter(c => ['Conversa','Proposta'].includes(c.situacao)), soma = (L, k) => L.reduce((t, c) => t + num(c[k]), 0);
+  $('abaCli').classList.toggle('oculto', !podeEditar());
+  $('kpiCli').innerHTML = [['Clientes ativos', at.length, `${pr.length} em conversa ou proposta`], ['Mensalidades', brl(soma(at, 'mensalidade')), 'por mês, clientes ativos'], ['Implantações', brl(soma(at, 'valor_implantacao')), 'contratadas'], ['Em proposta', brl(soma(pr, 'valor_implantacao')), 'em implantação, se fecharem']].map(([l,n,t]) => `<div class="kp"><div class="l">${l}</div><div class="n">${n}</div><div class="s">${t}</div></div>`).join('');
+  const v = x => x === '' || x === undefined ? '—' : brl(num(x));
+  $('tabCli').innerHTML = C.length ? '<table><tr><th>Cliente</th><th>Sistema</th><th>Situação</th><th class="num">Implantação</th><th class="num">Mensalidade</th><th>Vencimento</th></tr>' + C.map(c => `<tr class="click" data-cli="${esc(c.id)}"><td>${esc(c.nome)}<br><span class="small">${esc(c.contato)}</span></td><td>${esc(c.sistema)}</td><td>${esc(c.situacao)}</td><td class="num">${v(c.valor_implantacao)}</td><td class="num">${v(c.mensalidade)}</td><td>${c.dia_vencimento ? 'dia ' + esc(c.dia_vencimento) : '—'}</td></tr>`).join('') + '</table>' : '<div class="vazio">Nenhum cliente cadastrado.</div>';
+}
+function abrirCli(id) { const c = DB.Clientes.find(x => x.id === id) || {situacao:'Conversa'}; opcoes($('k_situacao'), SIT); KC.forEach(k => $('k_' + k).value = c[k] || ''); $('btnExcluirCli').style.display = id ? '' : 'none'; $('mCli').classList.add('on'); atualizarModo(); }
+$('btnNovoCli').onclick = () => abrirCli('');
+$('btnSalvarCli').onclick = async () => { const r = {}; KC.forEach(k => r[k] = $('k_' + k).value.trim()); if (!r.nome) return toast('Preencha o nome'); if (await enviar('salvar', 'Clientes', {registro: r})) { fechar(); toast('Cliente salvo'); } };
+$('btnExcluirCli').onclick = async () => { if (!confirm('Excluir este cliente?')) return; if (await enviar('excluir', 'Clientes', {chave: $('k_id').value})) { fechar(); toast('Cliente excluído'); } };
+
+// ---------- modal ação ----------
+function descendentes(id) { // ações que dependem (direta/indiretamente) de id
+  const s = new Set(), fila = [id];
+  while (fila.length) { const c = fila.shift(); X.forEach(b => { if (b.deps.includes(c) && !s.has(b.id)) { s.add(b.id); fila.push(b.id); } }); }
+  return s;
+}
+function montarDeps(id, proj, marcados) {
+  const proibidos = id ? descendentes(id) : new Set();
+  const cand = X.filter(b => b.projeto === proj && b.id !== id && !proibidos.has(b.id) && b.status !== 'Cancelada')
+    .sort((a,b) => FASES.indexOf(a.fase) - FASES.indexOf(b.fase) || String(a.inicio).localeCompare(String(b.inicio)));
+  $('a_deps').innerHTML = !proj ? '<span class="small">Escolha o projeto primeiro.</span>' : cand.length ?
+    cand.map(b => `<label><input type="checkbox" value="${esc(b.id)}" ${marcados.includes(b.id) ? 'checked' : ''}> ${esc(b.id)} — ${esc(b.acao)} <span class="small">(${esc(b.fase || 's/ fase')} · ${esc(b.status)})</span></label>`).join('')
+    : '<span class="small">Nenhuma outra ação neste projeto.</span>';
+  const a = X.find(b => b.id === id);
+  $('a_libera').textContent = a && a.libera.length ? 'Esta ação libera: ' + a.libera.map(l => l + ' — ' + (X.find(b => b.id === l) || {}).acao).join('; ') : '';
+}
+function abrirAcao(id) {
+  const a = X.find(x => x.id === id) || {status:'Não iniciada', projeto: $('fProj').value, responsavel: $('fResp').value, fase: $('fFase').value, inicio: iso(HOJE), deps: [], av: 0};
+  ['id','acao','responsavel','projeto','fase','status','inicio','prazo','novo_prazo','concluida_em','contramedida','orcamento_previsto','orcamento_realizado','observacao']
+    .forEach(c => $('a_' + c).value = a[c] || '');
+  opcoes($('a_tipo'), TIPOS); $('a_tipo').value = a.tipo || 'Tarefa';
+  $('a_avanco').value = id ? Math.round((a.av || 0) * 100) : '';
+  opcoes($('a_urgencia'), URG, a.urgSug ? `Automática (sugere: ${a.urgSug})` : 'Automática');
+  $('a_urgencia').value = URG.includes(a.urgencia) ? a.urgencia : '';
+  montarDeps(a.id || '', a.projeto, a.deps || []);
+  $('mAcaoTit').textContent = id ? `Ação ${id}` : 'Nova ação';
+  $('btnExcluirAcao').style.display = id ? '' : 'none';
+  $('btnReabrir').style.display = id && !abertos(a) ? '' : 'none';
+  $('mAcao').classList.add('on'); atualizarModo();
+}
+$('a_projeto').onchange = () => montarDeps($('a_id').value, $('a_projeto').value, []);
+$('a_status').onchange = () => {
+  if ($('a_status').value === 'Concluída') { if (!$('a_concluida_em').value) $('a_concluida_em').value = iso(HOJE); $('a_avanco').value = 100; }
+};
+function lerAcao() {
+  const r = {};
+  ['id','acao','responsavel','projeto','fase','status','inicio','prazo','novo_prazo','concluida_em','contramedida','orcamento_previsto','orcamento_realizado','urgencia','tipo','observacao']
+    .forEach(c => r[c] = $('a_' + c).value.trim());
+  const av = $('a_avanco').value;
+  r.avanco_fisico = av === '' ? '' : String(Math.max(0, Math.min(100, num(av))) / 100);
+  r.depende_de = [...$('a_deps').querySelectorAll('input:checked')].map(i => i.value).join(', ');
+  if (r.status !== 'Concluída') r.concluida_em = '';
+  return r;
+}
+$('btnSalvarAcao').onclick = async () => {
+  const r = lerAcao();
+  if (!r.acao) return toast('Preencha a ação');
+  if (!r.responsavel) return toast('Escolha o responsável');
+  if (!r.projeto) return toast('Escolha o projeto');
+  if (!r.fase) return toast('Escolha a fase');
+  if (r.novo_prazo && !r.prazo) return toast('Preencha o prazo original antes do novo prazo');
+  if (r.inicio && r.prazo && r.prazo < r.inicio) return toast('O prazo final é anterior ao início');
+  if (r.novo_prazo && r.inicio && r.novo_prazo < r.inicio) return toast('O novo prazo é anterior ao início');
+  if (await enviar('salvar', 'Acoes', {registro: r})) { fechar(); toast('Ação salva'); }
+};
+$('btnReabrir').onclick = async () => {
+  const r = lerAcao(); r.status = 'Em andamento'; r.concluida_em = '';
+  if (await enviar('salvar', 'Acoes', {registro: r})) { fechar(); toast('Ação reaberta'); }
+};
+$('btnExcluirAcao').onclick = async () => {
+  const id = $('a_id').value, dep = X.filter(b => b.deps.includes(id));
+  if (!confirm(`Excluir a ação ${id}? Não dá para desfazer.` + (dep.length ? `\n\nAtenção: ${dep.map(d => d.id).join(', ')} depende(m) dela e perderá(ão) esse vínculo.` : ''))) return;
+  if (await enviar('excluir', 'Acoes', {chave: id})) { fechar(); toast('Ação excluída'); }
+};
+
+// ---------- modal projeto ----------
+function abrirProj(id) {
+  const p = DB.Projetos.find(x => x.id === id) || {status:'Em andamento'};
+  ['id','nome','gerente','inicio','fim','status','cliente'].forEach(c => $('p_' + c).value = p[c] || '');
+  $('p_nome').dataset.antigo = p.nome || '';
+  $('btnExcluirProj').style.display = id ? '' : 'none';
+  $('mProj').classList.add('on'); atualizarModo();
+}
+$('btnSalvarProj').onclick = async () => {
+  const r = {}; ['id','nome','gerente','inicio','fim','status','cliente'].forEach(c => r[c] = $('p_' + c).value.trim());
+  if (!r.nome) return toast('Preencha o nome');
+  const antigo = $('p_nome').dataset.antigo;
+  if (antigo && antigo !== r.nome && X.some(a => a.projeto === antigo))
+    if (!confirm(`Renomear "${antigo}" para "${r.nome}"? As ações e reuniões acompanham o novo nome.`)) return;
+  if (DB.Projetos.some(p => p.nome === r.nome && p.id !== r.id)) return toast('Já existe um projeto com esse nome');
+  if (await enviar('salvar', 'Projetos', {registro: r})) { if (projAtual && projAtual === antigo) { projAtual = r.nome; renderProjeto(); } fechar(); toast('Projeto salvo'); }
+};
+$('btnExcluirProj').onclick = async () => {
+  if (X.some(a => a.projeto === $('p_nome').value)) return toast('Exclua ou mova as ações deste projeto antes');
+  if (!confirm('Excluir este projeto?')) return;
+  if (await enviar('excluir', 'Projetos', {chave: $('p_id').value})) { fechar(); toast('Projeto excluído'); }
+};
+
+const fechar = () => document.querySelectorAll('.modal').forEach(m => m.classList.remove('on'));
+
+// ---------- eventos ----------
+document.addEventListener('click', e => {
+  const rc = e.target.closest('[data-rc]'); if (rc) { $('fResp').value = $('fResp').value === rc.dataset.rc ? '' : rc.dataset.rc; return render(); }
+  const lp = e.target.closest('[data-limpa]'); if (lp) { $(lp.dataset.limpa).value = ''; return render(); }
+  const t = e.target.closest('[data-cli],[data-reu],[data-acao],[data-resp],[data-proj],[data-proj-edit],[data-resp-edit],[data-fechar],[data-toggle]');
+  if (!t) { if (e.target.classList.contains('modal')) fechar(); return; }
+  if (t.dataset.fechar !== undefined) return fechar();
+  if (t.dataset.cli) return abrirCli(t.dataset.cli);
+  if (t.dataset.reu) return abrirReu(t.dataset.reu);
+  if (t.dataset.acao) return abrirAcao(t.dataset.acao);
+  if (t.dataset.resp) { $('fResp').value = t.dataset.resp; render(); return irPara('acoes'); }
+  if (t.dataset.toggle !== undefined) return t.classList.toggle('open');
+  if (t.dataset.proj) return abrirProjeto(t.dataset.proj);
+  if (t.dataset.projEdit) return abrirProj(t.dataset.projEdit);
+  if (t.dataset.respEdit) return abrirResp(t.dataset.respEdit);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+['fResp','fProj','fFase','fStatus','fUrg'].forEach(id => $(id).onchange = render);
+$('gProj').onchange = renderGantt; $('gConc').onchange = renderGantt;
+$('busca').oninput = () => { renderTabela(filtrar(X)); rotular(); };
+$('btnLimpar').onclick = () => { ['fResp','fProj','fFase','fStatus','fUrg'].forEach(id => $(id).value = ''); $('busca').value = ''; render(); };
+
+$('btnNovaAcao').onclick = () => abrirAcao('');
+$('btnNovoProj').onclick = () => abrirProj('');
+$('btnReabrirImpl').onclick = () => { $('abaImpl').classList.remove('oculto'); irPara('implantacao'); };
+$('btnAtualizar').onclick = carregar;
+// ---------- implantação ----------
+function etapasImpl() {
+  const R = DB.Responsaveis, comEmail = R.filter(r => r.email).length;
+  return [
+    {t:'Dados da empresa', d:'Nome, subtítulo, logo e horário do e-mail diário. É o que aparece no topo do painel e nos e-mails.',
+      ok: !!cfg('empresa') && !!cfg('hora_email'), st: cfg('empresa') ? (cfg('hora_email') ? 'Completo' : 'Falta o horário do e-mail') : 'Não iniciado', b:'Preencher', f: () => irPara('config')},
+    {t:'Equipe', d:'Quem participa dos projetos. Quem tem e-mail pode receber todo dia as próprias ações e prazos.',
+      ok: R.length >= 2 && comEmail === R.length, st: R.length ? `${R.length} pessoa(s) · ${comEmail} com e-mail` : 'Nenhuma pessoa cadastrada', b:'+ Pessoa', f: () => abrirResp('')},
+    {t:'Projetos', d:'Os projetos acompanhados: cliente, responsável e prazos.',
+      ok: DB.Projetos.length >= 1 && DB.Projetos.every(p => p.inicio && p.fim), st: DB.Projetos.length ? `${DB.Projetos.length} projeto(s)` : 'Nenhum projeto cadastrado', b:'+ Projeto', f: () => abrirProj('')},
+    {t:'Ações em andamento', d:'O que precisa ser feito em cada projeto: o quê, quem, até quando. Elas alimentam os cartões, a linha do tempo e os e-mails.',
+      ok: DB.Acoes.length >= 3, st: DB.Acoes.length ? `${DB.Acoes.length} ação(ões)` : 'Nenhuma ação cadastrada', b:'+ Ação', f: () => abrirAcao('')},
+    {t:'Reuniões', d:'Reuniões fixas ou já marcadas. Se quiser, cada uma vira evento na agenda Google dos participantes.',
+      ok: DB.Reunioes.length >= 1, st: DB.Reunioes.length ? `${DB.Reunioes.length} reunião(ões)` : 'Nenhuma reunião cadastrada', b:'+ Reunião', f: () => abrirReu('')}];
+}
+function renderImpl() {
+  const E = etapasImpl(), n = E.filter(e => e.ok).length, p = Math.round(n / E.length * 100);
+  $('implAnel').innerHTML = `<svg viewBox="0 0 36 36" width="92" height="92"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#efe7d8" stroke-width="3.5"/>
+    <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--azul2)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${p * 0.974} 100" transform="rotate(-90 18 18)"/>
+    <text x="18" y="20.5" text-anchor="middle" font-size="8" font-weight="700" fill="var(--azul)">${p}%</text></svg>`;
+  $('implEtapas').innerHTML = E.map((e,i) => `<div class="impl ${e.ok ? 'ok' : ''}"><div class="num">${e.ok ? '✓' : i + 1}</div>
+    <div class="txt"><b>${e.t}</b><span class="small">${e.d}</span><span class="impl-st">${e.st}</span></div>
+    <button class="${e.ok ? '' : 'pri'} edit" data-impl="${i}">${e.ok ? 'Revisar' : e.b}</button></div>`).join('');
+  $('implEtapas').querySelectorAll('[data-impl]').forEach(b => b.onclick = () => E[+b.dataset.impl].f());
+  $('implFim').innerHTML = n === E.length ? `<div class="impl-pronto"><b>🎉 Sistema pronto!</b><span>Todas as etapas foram concluídas. A partir de agora, a equipe recebe os e-mails e acompanha tudo pelo painel.</span>
+    <button class="pri edit" id="btnConcluirImpl">Concluir implantação</button></div>` : '';
+  if ($('btnConcluirImpl')) $('btnConcluirImpl').onclick = async () => { if (await enviar('salvar', 'Config', {registro: {chave:'implantacao', valor:'concluida', descricao:'Implantação concluída'}})) { toast('Implantação concluída'); irPara('projetos'); } };
+  atualizarModo();
+}
+function irPara(t) {
+  document.querySelectorAll('#abas button').forEach(x => x.classList.toggle('on', x.dataset.t === t || (t === 'projeto' && x.dataset.t === 'projetos')));
+  if (t === 'config') preencherConfig();
+  document.querySelector('.fbar').classList.toggle('oculto', t === 'config'); if (t === 'config') $('filtros').classList.add('oculto');
+  if (t === 'implantacao') renderImpl();
+  ['projetos','projeto','reuniao','acoes','clientes','config','implantacao'].forEach(s => $('t-' + s).classList.toggle('oculto', s !== t));
+  window.scrollTo(0, 0);
+}
+$('abas').onclick = e => { const b = e.target.closest('button'); if (b) irPara(b.dataset.t); };
+$('btnFiltrar').onclick = () => $('filtros').classList.toggle('oculto');
+$('btnGerenciar').onclick = () => { $('gerProj').classList.toggle('oculto'); };
+function renderChips() {
+  const F = [['fResp',''],['fProj',''],['fFase',''],['fStatus',''],['fUrg','Urgência: ']];
+  $('chips').innerHTML = F.filter(([id]) => $(id).value).map(([id, pre]) =>
+    `<button class="chip" data-limpa="${id}">${esc(pre + $(id).selectedOptions[0].text)} ✕</button>`).join('');
+}
+
+// ---------- demonstração ----------
+function demoDados() { return {"Config": [{"chave": "empresa", "valor": "A GestãoPro", "descricao": "Nome exibido no topo do painel"}, {"chave": "titulo", "valor": "Gestão dos Projetos", "descricao": "Subtítulo ao lado do nome"}, {"chave": "logo_url", "valor": "", "descricao": "Link público da imagem do logo"}, {"chave": "hora_email", "valor": "06:00", "descricao": "Horário do e-mail diário"}, {"chave": "link_painel", "valor": "", "descricao": "Endereço do painel, usado nos e-mails"}], "Projetos": [{"id": "P1", "nome": "Projeto exemplo", "gerente": "Ana", "inicio": "", "fim": "", "status": "Em andamento", "cliente": ""}], "Acoes": [{"id": "A1", "acao": "Ação de exemplo", "responsavel": "Ana", "projeto": "Projeto exemplo", "fase": "Definição", "inicio": "", "prazo": "", "contramedida": "", "novo_prazo": "", "status": "Não iniciada", "avanco_fisico": "", "orcamento_previsto": "", "orcamento_realizado": "", "urgencia": "", "depende_de": "", "concluida_em": "", "tipo": "Tarefa", "observacao": ""}], "Responsaveis": [{"nome": "Ana", "email": "", "area": ""}], "Reunioes": [], "Clientes": []}; }
+
+try { senha = DEMO ? '' : (localStorage.getItem('gpSenha') || ''); } catch {}
+carregar();
+</script>
+</body>
+</html>
