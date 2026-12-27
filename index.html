@@ -1022,8 +1022,8 @@ function semaforo(nome) {
   if (crit.length) { const a = crit.sort((x,y) => y.diasAtraso - x.diasAtraso)[0];
     return {cor:'vermelho', txt:'Crítico', frase: a.atrasada ? `${a.acao}: ${pl(a.diasAtraso, 'dia', 'dias')} de atraso` : `${a.acao}: ação crítica`}; }
   if (atr.length) { const a = atr[0];
-    return {cor:'amarelo', txt:'Atenção', frase: a.novo_prazo ? `${a.acao} replanejada · ${fd(a.novo_prazo).slice(0,5)}` : `${a.acao}: ${pl(a.diasAtraso, 'dia', 'dias')} de atraso`}; }
-  return {cor:'verde', txt:'No ritmo', frase: prox ? `Próxima entrega: ${prox.acao} · ${fd(prox.vigente).slice(0,5)}` : (A.length ? 'Em dia' : 'Sem ações em aberto')};
+    return {cor:'amarelo', txt:'Com atraso', frase: a.novo_prazo ? `${a.acao} replanejada · ${fd(a.novo_prazo).slice(0,5)}` : `${a.acao}: ${pl(a.diasAtraso, 'dia', 'dias')} de atraso`}; }
+  return {cor:'verde', txt:'Em dia', frase: prox ? `Próxima entrega: ${prox.acao} · ${fd(prox.vigente).slice(0,5)}` : (A.length ? 'Ações em aberto sem prazo definido' : 'Sem ações em aberto')};
 }
 const ordSem = n => ({vermelho:0, amarelo:1, verde:2})[semaforo(n).cor];
 const item = (a, extra) => `<div class="li" data-acao="${esc(a.id)}">${a.urg ? `<span class="dot" style="background:${URG_COR[a.urg]}"></span>` : ''}${esc(a.acao)}<span class="small">${a.responsavel ? avatar(a.responsavel) + esc(a.responsavel) + ' · ' : ''}${extra}</span></div>`;
@@ -1146,7 +1146,7 @@ function renderCartoes() {
     const kp = (ic, l, n, s2, x = '') => `<div class="kp"><div class="l">${IC(ic)}${l}</div><div class="n">${n}</div>${x}<div class="s">${s2}</div></div>`;
     $('resumo').innerHTML = '<div class="kpis">' + kp('projetos', 'Projetos', PA.length, `${PA.filter(p => p.status === 'Em andamento').length} em andamento`)
       + kp('acoes', 'Ações cadastradas', X.length, `${abN} em aberto`) + kp('ok', 'Ações concluídas', conc, `${pct(conc, val)}% do total`, barra(val ? conc / val : 0, 'var(--verde)'))
-      + kp('reuniao', 'Próximos vencimentos', P7.length, 'nos próximos 7 dias') + `<div class="kp sd"><svg class="an" viewBox="0 0 42 42" role="img" aria-label="${cv} em situação crítica, ${ca} em atenção, ${cg} no ritmo"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#E8EEF2" stroke-width="6"/>${anel(cv, 0, '#B3261E')}${anel(ca, cv, '#D9920A')}${anel(cg, cv + ca, '#65BFA6')}</svg><div><div class="l">Saúde da carteira</div><div class="lg"><span><i style="background:#B3261E"></i>${pl(cv, 'crítico', 'críticos')}</span><span><i style="background:#D9920A"></i>${ca} em atenção</span><span><i style="background:#65BFA6"></i>${cg} no ritmo</span></div></div></div></div>`;
+      + kp('reuniao', 'Próximos vencimentos', P7.length, 'nos próximos 7 dias') + `<div class="kp sd"><svg class="an" viewBox="0 0 42 42" role="img" aria-label="${cv} em situação crítica, ${ca} com atraso, ${cg} em dia"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#E8EEF2" stroke-width="6"/>${anel(cv, 0, '#B3261E')}${anel(ca, cv, '#D9920A')}${anel(cg, cv + ca, '#65BFA6')}</svg><div><div class="l">Situação dos projetos</div><div class="lg"><span><i style="background:#B3261E"></i>${pl(cv, 'crítico', 'críticos')}</span><span><i style="background:#D9920A"></i>${ca} com atraso</span><span><i style="background:#65BFA6"></i>${cg} em dia</span></div></div></div></div>`;
   }
   const L = DB.Projetos.filter(noAno).sort((a,b) => ordSem(a.nome) - ordSem(b.nome) || String(a.nome).localeCompare(String(b.nome),'pt-BR'));
   $('pcards').innerHTML = L.length ? L.map(p => {
