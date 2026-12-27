@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="icone.svg">
+<link rel="icon" id="favi" href="icone.svg">
 <title>Gestão de Projetos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap">
 <style>
@@ -323,16 +323,29 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
 .lbox label{width:100%;text-align:left}.sen{position:relative;display:block}.lbox .sen input{padding-right:48px}.lbox .sen button{position:absolute;right:0;top:0;bottom:0;width:46px;min-height:0;padding:0;border:0;background:none;color:var(--mut)}.lbox .sen button:hover{color:var(--azul)}
 #espera{position:fixed;inset:0;z-index:40;background:#0d223573;display:grid;place-items:center;cursor:progress}#espera>div{background:#fff;border-radius:10px;padding:24px 34px;display:grid;gap:5px;justify-items:center;text-align:center;max-width:290px;box-shadow:0 12px 40px #0d223540}#espera b{font:700 17px Montserrat,Inter,sans-serif;margin-top:8px}#espera span{font-size:14px;color:var(--mut)}#espera svg{width:46px;height:46px;fill:none;stroke:var(--azul);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:vira 2s ease-in-out infinite}#espera .ar{fill:var(--turq);stroke:none}
 @keyframes vira{0%,55%{transform:rotate(0)}85%,100%{transform:rotate(180deg)}}@media(prefers-reduced-motion:reduce){#espera svg{animation:none}}
+/* Marca LumiaFind: vale no link /lumia/ e para quem tem acesso ao projeto Lumia */
+[data-marca=lumia]{--azul:#092B50;--azul2:#1D5C99;--turq:#1D5C99;--verde:#1F7A62;--ouro:#F5B91B;--pri:#1D5C99;--hd:#092B50;--and:#1D5C99}
+[data-marca=lumia]{--pa:#E4EEF8;--pt:#16487A}
+[data-marca=lumia] button.pri:hover{background:#164a7d}
+[data-marca=lumia] nav#abas button.on{box-shadow:inset 3px 0 0 #F5B91B}
+[data-marca=lumia] .pe .quem i{background:#F5B91B}
+[data-marca=lumia] :focus-visible{outline-color:#F5B91B}
+[data-marca=lumia] :is(.topo h1,.cab h2,.box h2,.pc h3,.rtopo h2,.ptopo h2,.mbox h3,.secao,.impl-topo h2,.lbox h2,.kp .n,.pc .linha b,.ap .t b,#espera b){font-family:Sora,Montserrat,Inter,sans-serif}
+[data-marca=lumia] #espera .ar{fill:#F5B91B}
+[data-marca=lumia] .lado .marca img{height:32px!important}[data-marca=lumia] .mini .lado .marca .so{height:32px!important}
+[data-marca=lumia] #lLogo{height:48px!important}
+.hist{border-top:1px solid var(--bd);margin-top:16px;padding-top:12px;font-size:13px}.hist b.h{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:6px}.hist p,.hl p{margin:0 0 7px;line-height:1.4}.hist span,.hl span{color:var(--mut)}.hl{font-size:14px}.so-time{font-size:13px;color:var(--mut)}
 </style>
+<script>try{if(/[?&]lumia\b/.test(location.search)||localStorage.getItem('gpMarca')==='lumia')document.documentElement.dataset.marca='lumia'}catch{}</script>
 </head>
 <body>
 
 <div id="espera" class="oculto" role="status" aria-live="assertive"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3.500c0 2.500 5 4 5 5.500s-5 3-5 5.500V21M17 3v3.500c0 2.500-5 4-5 5.500s5 3 5 5.500V21"/><path class="ar" d="M9 19.500c0-2 3-2 3-3.500 0 1.500 3 1.500 3 3.500z"/></svg><b id="espTxt">Salvando…</b><span id="espSub">Aguarde um instante.</span></div></div>
 <div id="telaLogin" class="oculto">
   <form class="lbox" id="formLogin">
-    <img src="logo.svg" alt="A GestãoPro" style="height:54px;margin-bottom:10px" onerror="this.remove()">
+    <img id="lLogo" src="logo.svg" alt="A GestãoPro" style="height:54px;margin-bottom:10px;max-width:100%">
     <h2>Acesso restrito</h2>
-    <label>Seu nome<input id="lNome" autocomplete="name" maxlength="60" placeholder="Nome e sobrenome"></label>
+    <label id="lbNome">Seu nome<input id="lNome" autocomplete="name" maxlength="60" placeholder="Nome e sobrenome"></label>
     <label>Senha<span class="sen"><input type="password" id="lSenha" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" id="lVer" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-olho"/></svg></button></span></label>
     <button class="pri" type="submit">Entrar</button>
     <p class="alerta" id="lErro" aria-live="polite"></p>
@@ -341,8 +354,8 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-projetos" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="5" rx="1.500"/><rect x="13" y="11" width="8" height="10" rx="1.500"/><rect x="3" y="14" width="8" height="7" rx="1.500"/></symbol><symbol id="i-reuniao" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-acoes" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17"/></symbol><symbol id="i-clientes" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.900.9 3 2.800 3 5.400"/></symbol><symbol id="i-impl" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.500 4L17 12H5"/></symbol><symbol id="i-cfg" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></symbol><symbol id="i-sair" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-lado" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17v.5"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol><symbol id="i-env" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol><symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-olhox" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM4 20 20 4"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol><symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol><symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.500V20l-4-2v-4.500z"/></symbol><symbol id="i-tela" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-saude" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
 <aside class="lado" id="lado" aria-label="Menu">
-  <div class="marca"><img id="logo" class="cheio" alt="A GestãoPro" src="logo-claro.svg"><img class="so" alt="A GestãoPro" src="icone-claro.svg"><div><span id="empresa"></span><span id="titulo"></span></div></div>
-  <nav id="abas"><button data-t="projetos" title="Gestão de Projetos" class="on"><svg class="ic" aria-hidden="true"><use href="#i-projetos"/></svg><span>Gestão de Projetos</span></button><button data-t="reuniao" title="Reuniões"><svg class="ic" aria-hidden="true"><use href="#i-reuniao"/></svg><span>Reuniões</span></button><button data-t="acoes" title="Ações"><svg class="ic" aria-hidden="true"><use href="#i-acoes"/></svg><span>Ações</span></button><button data-t="clientes" title="Clientes" id="abaCli"><svg class="ic" aria-hidden="true"><use href="#i-clientes"/></svg><span>Clientes</span></button><button data-t="implantacao" title="Implantação" id="abaImpl" class="oculto"><svg class="ic" aria-hidden="true"><use href="#i-impl"/></svg><span>Implantação</span></button></nav>
+  <div class="marca"><img id="logo" class="cheio" alt="A GestãoPro" src="logo-claro.svg"><img class="so" id="logoMini" alt="A GestãoPro" src="icone-claro.svg"><div><span id="empresa"></span><span id="titulo"></span></div></div>
+  <nav id="abas"><button data-t="projetos" title="Gestão de Projetos" id="abaProj" class="on"><svg class="ic" aria-hidden="true"><use href="#i-projetos"/></svg><span>Gestão de Projetos</span></button><button data-t="reuniao" title="Reuniões"><svg class="ic" aria-hidden="true"><use href="#i-reuniao"/></svg><span>Reuniões</span></button><button data-t="acoes" title="Ações"><svg class="ic" aria-hidden="true"><use href="#i-acoes"/></svg><span>Ações</span></button><button data-t="clientes" title="Clientes" id="abaCli"><svg class="ic" aria-hidden="true"><use href="#i-clientes"/></svg><span>Clientes</span></button><button data-t="implantacao" title="Implantação" id="abaImpl" class="oculto"><svg class="ic" aria-hidden="true"><use href="#i-impl"/></svg><span>Implantação</span></button></nav>
   <div class="pe"><div class="quem"><i><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></i><div><b id="quem">Acesso</b><span id="modo">…</span></div></div>
     <button id="btnLogin" title="Sair"><svg class="ic" aria-hidden="true"><use href="#i-sair"/></svg><span id="txtLogin">Sair</span></button>
     <button id="btnRecolher" title="Recolher menu" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-lado"/></svg><span>Recolher menu</span></button></div>
@@ -350,16 +363,16 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
 <div class="veu" id="veu"></div>
 <div class="palco">
 <div class="topo"><button class="qd" id="btnMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="lado"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button><div class="tt"><h1 id="pgNome">Visão Geral</h1><p id="pgSub"></p></div>
-  <button class="qd" id="btnAtualizar" title="Recarregar dados" aria-label="Recarregar dados"><svg class="ic" aria-hidden="true"><use href="#i-atualizar"/></svg></button><button class="qd edit" id="btnCfg" title="Configurações" aria-label="Configurações"><svg class="ic" aria-hidden="true"><use href="#i-cfg"/></svg></button></div>
+  <button class="qd" id="btnAtualizar" title="Recarregar dados" aria-label="Recarregar dados"><svg class="ic" aria-hidden="true"><use href="#i-atualizar"/></svg></button><button class="qd dono" id="btnCfg" title="Configurações" aria-label="Configurações"><svg class="ic" aria-hidden="true"><use href="#i-cfg"/></svg></button></div>
 <main>
   <section id="t-projetos">
     <div class="anos" id="anos"></div>
     <div id="resumo"></div>
-    <div class="cab"><h2>Projetos</h2><button class="link" id="btnGerenciar">Gerenciar projetos</button><button id="btnRelatorio"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Gerar relatório</button></div><div class="pcards" id="pcards"></div>
-    <div class="box oculto" id="gerProj"><h2>Cadastro de projetos <button class="pri edit" id="btnNovoProj">+ Novo projeto</button></h2><div id="tabProj"></div></div>
+    <div class="cab"><h2>Projetos</h2><button class="link dono" id="btnGerenciar">Gerenciar projetos</button><button id="btnRelatorio"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Gerar relatório</button></div><div class="pcards" id="pcards"></div>
+    <div class="box oculto" id="gerProj"><h2>Cadastro de projetos <button class="pri dono" id="btnNovoProj">+ Novo projeto</button></h2><div id="tabProj"></div></div>
 
-    <div class="secao"><span>Agenda da semana</span><i></i></div>
-    <div class="box agenda">
+    <div class="secao" id="secAgenda"><span>Agenda da semana</span><i></i></div>
+    <div class="box agenda" id="boxAgenda">
       <h2><span class="small" id="semTxt"></span>
         <span class="nav-sem"><button id="semAnt" title="Semana anterior" aria-label="Semana anterior"><svg class="ic" aria-hidden="true"><use href="#i-esq"/></svg></button><button id="semHoje">Hoje</button><button id="semProx" title="Próxima semana" aria-label="Próxima semana"><svg class="ic" aria-hidden="true"><use href="#i-dir"/></svg></button>
         <button class="pri edit" id="btnNovaReu">+ Reunião</button></span></h2>
@@ -368,13 +381,14 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
   </section>
 
   <section id="t-projeto" class="oculto">
-    <p><button class="link" id="btnVoltar"><svg class="ic" aria-hidden="true"><use href="#i-esq"/></svg>Todos os projetos</button></p>
+    <p id="pVoltar"><button class="link" id="btnVoltar"><svg class="ic" aria-hidden="true"><use href="#i-esq"/></svg>Todos os projetos</button></p>
     <div class="ptopo" id="pTopo"></div>
     <div class="tres">
       <div class="box"><h2 class="h-red">Precisa de atenção</h2><div id="pAtencao"></div></div>
       <div class="box"><h2>Próximos 30 dias</h2><div id="pProx"></div></div>
       <div class="box"><h2 class="h-ok">Concluído recentemente</h2><div id="pConc"></div></div>
     </div>
+    <div class="box oculto" id="boxHist"><h2>Últimas alterações</h2><div class="hl" id="pHist"></div></div>
     <div class="box">
       <h2><button class="link" id="btnLinha" style="font-size:16px;font-weight:700">Linha do tempo</button>
         <label class="small" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="gConc" style="min-width:auto"> mostrar concluídas</label>
@@ -415,7 +429,7 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
 
   <section id="t-clientes" class="oculto">
     <div class="kpis q" id="kpiCli"></div>
-    <div class="box"><h2>Clientes <button class="pri edit" id="btnNovoCli">+ Novo cliente</button></h2><div id="tabCli"></div></div>
+    <div class="box"><h2>Clientes <button class="pri dono" id="btnNovoCli">+ Novo cliente</button></h2><div id="tabCli"></div></div>
   </section>
 
   <section id="t-implantacao" class="oculto">
@@ -437,7 +451,7 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
       <div class="macoes"><span></span><button class="pri" id="btnSalvarCfg">Salvar empresa</button></div>
     </div>
     <div class="box"><h2>Responsáveis <button class="pri" id="btnNovoResp">+ Novo responsável</button></h2><div id="tabResp"></div></div>
-    <div class="box edit" id="boxAcessos"><h2>Quem acessou o painel</h2><div id="tabAcessos"></div></div>
+    <div class="box dono" id="boxAcessos"><h2>Quem acessou o painel</h2><div id="tabAcessos"></div></div>
     <p class="small"><button class="link" id="btnReabrirImpl">Abrir o roteiro de implantação</button></p>
   </section>
 </main>
@@ -465,7 +479,7 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
     <input type="hidden" id="a_id">
     <label class="full">Ação<input id="a_acao" maxlength="300"></label>
     <label>Responsável<select id="a_responsavel"></select></label>
-    <label>Projeto<select id="a_projeto"></select></label>
+    <label class="dono">Projeto<select id="a_projeto"></select></label>
     <label>Fase<select id="a_fase"></select></label>
     <label>Status<select id="a_status"></select></label>
     <label>Início<input type="date" id="a_inicio"></label>
@@ -476,16 +490,17 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
     <label>Avanço físico (%)<input type="number" id="a_avanco" min="0" max="100" step="1"></label>
     <label>Urgência<select id="a_urgencia"></select></label>
     <label>Tipo<select id="a_tipo"></select></label>
-    <label>Orçamento previsto (R$)<input type="number" id="a_orcamento_previsto" min="0" step="0.01"></label>
-    <label>Orçamento realizado (R$)<input type="number" id="a_orcamento_realizado" min="0" step="0.01"></label>
+    <label class="dono">Orçamento previsto (R$)<input type="number" id="a_orcamento_previsto" min="0" step="0.01"></label>
+    <label class="dono">Orçamento realizado (R$)<input type="number" id="a_orcamento_realizado" min="0" step="0.01"></label>
     <label class="full">Observação<textarea id="a_observacao" rows="2" maxlength="1000"></textarea></label>
     <fieldset><legend>Esta ação precisa que outra aconteça antes?</legend>
       <div class="deps" id="a_deps"></div>
       <div class="info" id="a_libera"></div>
     </fieldset>
   </div>
+  <div class="hist oculto" id="a_hist"></div>
   <div class="macoes">
-    <span class="hb"><button class="dan edit" id="btnExcluirAcao">Excluir</button><button class="edit" id="btnReabrir">Reabrir ação</button></span>
+    <span class="hb"><button class="dan dono" id="btnExcluirAcao">Excluir</button><button class="edit" id="btnReabrir">Reabrir ação</button><span class="so-time" id="dicaCanc">Para tirar da lista, use o status Cancelada.</span></span>
     <span class="hb"><button data-fechar>Fechar</button><button class="pri edit" id="btnSalvarAcao">Salvar</button></span>
   </div>
 </div></div>
@@ -498,15 +513,16 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
     <label class="full">Assunto<input id="re_assunto" maxlength="200"></label>
     <label>Data<input type="date" id="re_data"></label>
     <label>Hora<input type="time" id="re_hora"></label>
-    <label>Projeto (opcional)<select id="re_projeto"></select></label>
+    <label class="dono">Projeto (opcional)<select id="re_projeto"></select></label>
     <label>Local ou link<input id="re_local" maxlength="300"></label>
     <label class="full">Participantes<input id="re_participantes" maxlength="300" placeholder="Ex.: Ana, Bruno"></label>
     <label class="full">Pauta (um item por linha)<textarea id="re_pauta" rows="5" maxlength="3000" placeholder="1. Prazos&#10;2. Decisões pendentes&#10;3. Próximos passos"></textarea></label>
     <label class="full">Anotações e decisões<textarea id="re_ata" rows="5" maxlength="5000" placeholder="O que foi discutido e decidido"></textarea></label>
-    <label class="full" style="flex-direction:row;align-items:center;gap:8px;color:var(--tx);font-size:13px"><input type="checkbox" id="re_agenda" style="width:auto;min-width:auto"> Criar evento no Google Agenda e enviar convite aos participantes</label>
+    <label class="full dono" style="flex-direction:row;align-items:center;gap:8px;color:var(--tx);font-size:13px"><input type="checkbox" id="re_agenda" style="width:auto;min-width:auto"> Criar evento no Google Agenda e enviar convite aos participantes</label>
   </div>
+  <div class="hist oculto" id="re_hist"></div>
   <div class="macoes">
-    <button class="dan edit" id="btnExcluirReu">Excluir</button>
+    <button class="dan dono" id="btnExcluirReu">Excluir</button>
     <span class="hb"><button data-fechar>Fechar</button><button class="pri edit" id="btnSalvarReu">Salvar</button></span>
   </div>
 </div></div>
@@ -525,7 +541,7 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
     <label>Implantação (R$)<input type="number" min="0" step="0.01" id="k_valor_implantacao"></label><label>Mensalidade (R$)<input type="number" min="0" step="0.01" id="k_mensalidade"></label>
     <label>Dia do vencimento<input type="number" min="1" max="31" id="k_dia_vencimento"></label><label>Início do contrato<input type="date" id="k_inicio"></label>
     <label class="full">Observação<textarea id="k_observacao" rows="2" maxlength="1000"></textarea></label></div>
-  <div class="macoes"><button class="dan edit" id="btnExcluirCli">Excluir</button><span class="hb"><button data-fechar>Fechar</button><button class="pri edit" id="btnSalvarCli">Salvar</button></span></div>
+  <div class="macoes"><button class="dan dono" id="btnExcluirCli">Excluir</button><span class="hb"><button data-fechar>Fechar</button><button class="pri dono" id="btnSalvarCli">Salvar</button></span></div>
 </div></div>
 
 <!-- Modal projeto -->
@@ -541,8 +557,8 @@ body{font-family:Inter,system-ui,sans-serif}.topo h1,.cab h2,.box h2,.pc h3,.rto
     <label class="full">Cliente<select id="p_cliente"></select></label>
   </div>
   <div class="macoes">
-    <button class="dan edit" id="btnExcluirProj">Excluir</button>
-    <span class="hb"><button data-fechar>Fechar</button><button class="pri edit" id="btnSalvarProj">Salvar</button></span>
+    <button class="dan dono" id="btnExcluirProj">Excluir</button>
+    <span class="hb"><button data-fechar>Fechar</button><button class="pri dono" id="btnSalvarProj">Salvar</button></span>
   </div>
 </div></div>
 
@@ -578,14 +594,14 @@ function opcoesFase(sel, proj, todos, filtro) { // filtro: a fase inteira també
 const IC = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const PSIT = {vermelho:'background:#FBE9E7;color:#8F1D16', amarelo:'background:#FCF1DA;color:#7A5000', verde:'background:#E2F3EE;color:#17604D'};
 const pl = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
-const AVC = [['#DDEFF2','#0B616C'],['#E2F3EE','#17604D'],['#E1E8F0','#163653'],['#EFE9F5','#4F3A78'],['#FCF1DA','#7A5000']];
+const AVC = [['var(--pa,#DDEFF2)','var(--pt,#0B616C)'],['#E2F3EE','#17604D'],['#E1E8F0','#163653'],['#EFE9F5','#4F3A78'],['#FCF1DA','#7A5000']];
 const avatar = n => { if (!n) return ''; const w = String(n).trim().split(/\s+/), t = (w.length > 1 ? w[0][0] + w[w.length - 1][0] : w[0].slice(0, 2)).toUpperCase(), c = AVC[[...n].reduce((x, y) => x + y.charCodeAt(0), 0) % AVC.length]; return `<span class="av" style="--c:${c[0]};--t:${c[1]}" aria-hidden="true">${esc(t)}</span>`; };
 const pessoa = n => n ? `<span class="pr">${avatar(n)}${esc(n)}</span>` : '—';
 const TIPOS = ['Tarefa', 'Decisão'];
 const SIT = ['Conversa', 'Proposta', 'Contratado', 'Em manutenção', 'Encerrado'];
 const URG = ['Crítica', 'Alta', 'Média', 'Baixa'];
 const PASTEL = {'Crítica':'background:#FBE9E7;color:#8F1D16','Atrasada':'background:#FBE9E7;color:#8F1D16','Alta':'background:#FDEBDD;color:#8A3D0A','Média':'background:#FCF1DA;color:#7A5000','Baixa':'background:#EDF1F4;color:#48596A',
-  'Concluída':'background:#E2F3EE;color:#17604D','Em andamento':'background:#E3F3F5;color:#0B616C','Não iniciada':'background:#EDF1F4;color:#48596A','Cancelada':'background:#EDF1F4;color:#66757F','Replanejada':'background:#FCF1DA;color:#7A5000',
+  'Concluída':'background:#E2F3EE;color:#17604D','Em andamento':'background:var(--pa,#E3F3F5);color:var(--pt,#0B616C)','Não iniciada':'background:#EDF1F4;color:#48596A','Cancelada':'background:#EDF1F4;color:#66757F','Replanejada':'background:#FCF1DA;color:#7A5000',
   'Contratado':'background:#E3F3F5;color:#0B616C','Em manutenção':'background:#E2F3EE;color:#17604D','Proposta':'background:#FCF1DA;color:#7A5000','Conversa':'background:#EDF1F4;color:#48596A','Encerrado':'background:#EDF1F4;color:#66757F'};
 const URG_COR = {'Crítica':'var(--u-critica)','Alta':'var(--u-alta)','Média':'var(--u-media)','Baixa':'var(--u-baixa)'};
 const COR = {'Não iniciada':'var(--ini)','Em andamento':'var(--and)','Concluída':'var(--ok)','Cancelada':'var(--can)','Atrasada':'var(--atr)'};
@@ -663,11 +679,24 @@ function filtrar(lista) {
 }
 
 // ---------- dados ----------
-let nivel = '';
+let nivel = '', projAcesso = ''; // projAcesso: preenchido quando a pessoa só tem acesso a um projeto
+const MARCAS = {lumia: {nome:'LumiaFind', sub:'Gestão do projeto', logo:'lumia/logo.svg', claro:'lumia/logo-claro.svg', mini:'lumia/simbolo-claro.svg', icone:'lumia/icone.svg', cor:'#092B50', cor2:'#F5B91B'}};
+const marca = () => MARCAS[document.documentElement.dataset.marca];
+function aplicarMarca(k) { const h = document.documentElement; if (MARCAS[k]) h.dataset.marca = k; else delete h.dataset.marca;
+  const m = marca(), n = m ? m.nome : 'A GestãoPro'; $('lLogo').src = m ? m.logo : 'logo.svg'; $('logoMini').src = m ? m.mini : 'icone-claro.svg'; $('favi').href = m ? m.icone : 'icone.svg'; $('logo').src = m ? m.claro : 'logo-claro.svg'; ['lLogo','logoMini','logo'].forEach(i => $(i).alt = n);
+  if (m) document.title = m.nome + ' · ' + m.sub; $('lbNome').classList.toggle('oculto', !!m);
+  if (m && !$('sora')) document.head.insertAdjacentHTML('beforeend', '<link id="sora" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap">'); }
+const marcaDo = p => /^lumia/i.test(p) ? 'lumia' : '';
+function arrumarTela() { // quem tem um projeto só entra direto nele, com a agenda na mesma página
+  const u = !!projAcesso, d = $(u ? 't-projeto' : 't-projetos');
+  d.append($('secAgenda'), $('boxAgenda')); if (u) d.append($('boxHist')); else $('t-projeto').append($('boxHist'));
+  ['pVoltar','projCards','rAnt','rProx','rPos','rSel'].forEach(i => $(i).classList.toggle('oculto', u));
+  $('abaProj').title = u ? 'Visão geral' : 'Gestão de Projetos'; $('abaProj').querySelector('span').textContent = $('abaProj').title;
+}
 function verSenha(v) { $('lSenha').type = v ? 'text' : 'password'; $('lVer').setAttribute('aria-pressed', v); $('lVer').title = v ? 'Ocultar senha' : 'Mostrar senha'; $('lVer').setAttribute('aria-label', $('lVer').title); $('lVer').querySelector('use').setAttribute('href', v ? '#i-olhox' : '#i-olho'); }
 ['lNome','lSenha'].forEach(id => $(id).addEventListener('input', () => $('lErro').textContent = ''));
 $('lVer').onclick = () => { verSenha($('lSenha').type === 'password'); $('lSenha').focus(); };
-function mostrarLogin(msg) { $('telaLogin').classList.remove('oculto'); $('lErro').textContent = msg || ''; $('lSenha').value = ''; verSenha(false); $('lNome').value = nomeAcesso; setTimeout(() => $(nomeAcesso ? 'lSenha' : 'lNome').focus(), 50); }
+function mostrarLogin(msg) { $('telaLogin').classList.remove('oculto'); $('lErro').textContent = msg || ''; $('lSenha').value = ''; verSenha(false); $('lNome').value = nomeAcesso; setTimeout(() => $(nomeAcesso || marca() ? 'lSenha' : 'lNome').focus(), 50); }
 async function carregar() {
   if (DEMO) {
     try { const s = localStorage.getItem('gpDemo1'); DB = Object.assign({Reunioes:[], Clientes:[]}, s ? JSON.parse(s) : demoDados()); } catch { DB = demoDados(); }
@@ -678,22 +707,24 @@ async function carregar() {
   try {
     let r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op:'ler', senha, nome: nomeAcesso, entrada: !entrou})}); let j = await r.json();
     if (!j.ok) { if (/senha/i.test(j.erro)) { sair(); return mostrarLogin('Senha incorreta ou alterada.'); } throw new Error(j.erro); }
-    nivel = j.nivel || 'ler'; entrou = true;
+    nivel = j.nivel || 'ler'; entrou = true; projAcesso = nivel === 'editar' ? '' : j.projeto || ''; if (j.nome) nomeAcesso = j.nome;
+    { const k = marcaDo(projAcesso); aplicarMarca(k); try { localStorage.setItem('gpNome', nomeAcesso); k ? localStorage.setItem('gpMarca', k) : localStorage.removeItem('gpMarca'); } catch {} arrumarTela(); }
     $('telaLogin').classList.add('oculto');
-    DB = Object.assign({Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}, j.data); render();
+    DB = Object.assign({Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}, j.data); if (projAcesso) { projAtual = projAcesso; if (pagina === 'projetos') irPara('projetos'); } render();
   } catch (e) { toast('Erro ao carregar: ' + e.message); }
   finally { espera(''); }
   atualizarModo();
 }
 $('formLogin').onsubmit = async ev => {
   ev.preventDefault();
-  const n = $('lNome').value.trim().replace(/\s+/g, ' '); if (n.length < 2) { $('lErro').textContent = 'Digite o seu nome.'; $('lNome').focus(); return; }
+  const n = $('lNome').value.trim().replace(/\s+/g, ' '); if (n.length < 2 && !$('lbNome').classList.contains('oculto')) { $('lErro').textContent = 'Digite o seu nome.'; $('lNome').focus(); return; }
   const s = $('lSenha').value.trim(); if (!s) { $('lErro').textContent = 'Digite a senha.'; return; }
   $('lErro').textContent = 'Verificando…';
   try {
     const r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op:'verificar', senha:s})}); const j = await r.json();
     if (!j.ok) { $('lErro').textContent = j.erro === 'Senha incorreta' ? 'Senha incorreta (atenção a maiúsculas e espaços).' : j.erro; return; }
-    senha = s; nivel = j.nivel; nomeAcesso = n; entrou = false; verSenha(false); try { localStorage.setItem('gpSenha', s); localStorage.setItem('gpNome', n); } catch {}
+    if (n.length < 2 && !j.nome) { $('lbNome').classList.remove('oculto'); $('lErro').textContent = 'Digite o seu nome.'; $('lNome').focus(); return; }
+    senha = s; nivel = j.nivel; nomeAcesso = j.nome || n; entrou = false; verSenha(false); try { localStorage.setItem('gpSenha', s); localStorage.setItem('gpNome', nomeAcesso); } catch {}
     $('lErro').textContent = ''; carregar();
   } catch (e) { $('lErro').textContent = 'Não foi possível conectar: ' + e.message; }
 };
@@ -720,7 +751,7 @@ async function enviar(op, aba, extra) {
   }
   espera(op === 'excluir' ? 'Excluindo…' : 'Salvando…');
   try {
-    const r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op, aba, senha, ...extra})});
+    const r = await fetch(API_URL, {method:'POST', body: JSON.stringify({op, aba, senha, nome: nomeAcesso, ...extra})});
     const j = await r.json();
     if (!j.ok) { toast(j.erro); if (/senha/i.test(j.erro)) sair(); return false; }
     DB = Object.assign({Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}, j.parcial ? DB : {}, j.data); render(); return true;
@@ -729,15 +760,18 @@ async function enviar(op, aba, extra) {
 }
 
 // ---------- login ----------
-const podeEditar = () => DEMO || nivel === 'editar';
+const ehDono = () => DEMO || nivel === 'editar';
+const podeEditar = () => ehDono() || nivel === 'projeto';
 function atualizarModo() {
-  $('modo').textContent = DEMO ? 'Modo demonstração' : (nivel === 'editar' ? 'Vê e edita tudo' : 'Somente leitura');
+  $('modo').textContent = DEMO ? 'Modo demonstração' : (nivel === 'editar' ? 'Vê e edita tudo' : nivel === 'projeto' ? 'Vê e edita este projeto' : 'Somente leitura');
   $('btnLogin').classList.toggle('oculto', DEMO);
   $('quem').textContent = DEMO ? 'Demonstração' : nivel ? nomeAcesso : 'Sem acesso';
   document.querySelectorAll('.edit').forEach(b => b.classList.toggle('oculto', !podeEditar()));
+  document.querySelectorAll('.dono').forEach(b => b.classList.toggle('oculto', !ehDono()));
+  $('dicaCanc').classList.toggle('oculto', nivel !== 'projeto' || !$('a_id').value);
   document.querySelectorAll('.mbox input:not([type=hidden]), .mbox select, .mbox textarea').forEach(el => el.disabled = !podeEditar());
 }
-function sair() { projAtual = ''; rIdx = 0; irPara('projetos'); senha = ''; nivel = ''; DB = {Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}; try { localStorage.removeItem('gpSenha'); } catch {} atualizarModo(); }
+function sair() { projAcesso = ''; projAtual = ''; rIdx = 0; arrumarTela(); irPara('projetos'); senha = ''; nivel = ''; DB = {Config:[], Projetos:[], Acoes:[], Responsaveis:[], Reunioes:[], Clientes:[]}; try { localStorage.removeItem('gpSenha'); } catch {} atualizarModo(); }
 $('btnLogin').onclick = () => { sair(); render(); mostrarLogin(); };
 
 // ---------- render ----------
@@ -754,10 +788,10 @@ const nomesProj = () => ordena([...DB.Projetos.map(p => p.nome), ...DB.Acoes.map
 function render() {
   enriquecerTudo();
   // marca
-  const emp = cfg('empresa'), tit = cfg('titulo') || 'Gestão de Projetos', logo = cfg('logo_url');
+  const mc = marca(), emp = mc ? mc.nome : cfg('empresa'), tit = mc ? mc.sub : cfg('titulo') || 'Gestão de Projetos', logo = mc ? '' : cfg('logo_url');
   $('empresa').textContent = emp || tit; $('titulo').textContent = emp ? tit : '';
   document.title = (emp ? emp + ' · ' : '') + tit;
-  $('logo').src = /^https:\/\//.test(logo) ? logo : 'logo-claro.svg'; tituloPagina();
+  $('logo').src = /^https:\/\//.test(logo) ? logo : mc ? mc.claro : 'logo-claro.svg'; tituloPagina();
   // listas
   const R = nomesResp(), P = nomesProj();
   opcoes($('fResp'), R, 'Todos'); opcoes($('fProj'), P, 'Todos'); opcoesFase($('fFase'), $('fProj').value, 'Todas', true);
@@ -767,9 +801,10 @@ function render() {
   opcoesFase($('a_fase'), $('a_projeto').value, 'Selecione…'); opcoes($('a_status'), STATUS);
   opcoes($('p_gerente'), R, '—'); opcoes($('p_status'), PROJ_ST); opcoes($('p_cliente'), (DB.Clientes || []).map(c => c.nome), 'Projeto próprio');
   opcoes($('gProj'), P);
+  if (projAcesso) $('fProj').value = projAcesso;
   if ($('fProj').value) $('gProj').value = $('fProj').value;
 
-  $('abaImpl').classList.toggle('oculto', cfg('implantacao') === 'concluida');
+  $('abaImpl').classList.toggle('oculto', !ehDono() || cfg('implantacao') === 'concluida');
   if (!$('t-implantacao').classList.contains('oculto')) renderImpl();
   const F = filtrar(X);
   renderProjCards(); renderTabela(F); renderCartoes(); renderProjetos(); renderChips(); if (projAtual) renderProjeto(); renderReuniao();
@@ -956,6 +991,7 @@ function abrirReu(id) { reuFim = false; $('btnSalvarReu').textContent = 'Salvar'
   opcoes($('re_projeto'), nomesProj(), '—');
   ['id','assunto','data','hora','projeto','local','participantes','pauta','ata'].forEach(k => $('re_' + k).value = x[k] || '');
   $('re_agenda').checked = x.agenda === 'Sim';
+  histRegistro('re_hist', id);
   $('mReuTit').textContent = id ? 'Reunião' : 'Nova reunião';
   $('btnExcluirReu').style.display = id ? '' : 'none';
   $('mReu').classList.add('on'); atualizarModo();
@@ -993,6 +1029,8 @@ const ordSem = n => ({vermelho:0, amarelo:1, verde:2})[semaforo(n).cor];
 const item = (a, extra) => `<div class="li" data-acao="${esc(a.id)}">${a.urg ? `<span class="dot" style="background:${URG_COR[a.urg]}"></span>` : ''}${esc(a.acao)}<span class="small">${a.responsavel ? avatar(a.responsavel) + esc(a.responsavel) + ' · ' : ''}${extra}</span></div>`;
 const vazio = t => `<div class="vazio vz">${IC('ok')}<span>${t}</span></div>`;
 function abrirProjeto(nome) { projAtual = nome; renderProjeto(); irPara('projeto'); }
+const linhaHist = (h, comTitulo) => `<p><b>${esc(h.nome)}</b> ${comTitulo ? /^(criou|excluiu)$/.test(h.mudanca) ? esc(h.mudanca) + ' “' + esc(h.titulo) + '”' : 'em “' + esc(h.titulo) + '” · ' + esc(h.mudanca) : esc(h.mudanca)} <span>· ${esc(h.quando)}</span></p>`;
+function histRegistro(el, id) { const H = id ? (DB.Historico || []).filter(h => h.registro === id).slice(0, 10) : []; $(el).classList.toggle('oculto', !H.length); $(el).innerHTML = H.length ? '<b class="h">Histórico</b>' + H.map(h => linhaHist(h)).join('') : ''; }
 function renderProjeto() {
   tituloPagina();
   const p = DB.Projetos.find(x => x.nome === projAtual) || {nome: projAtual};
@@ -1000,7 +1038,7 @@ function renderProjeto() {
   const di = pd(p.inicio), df = pd(p.fim);
   const tempo = di && df && df > di ? Math.max(0, Math.min(1, dias(di, HOJE) / dias(di, df))) : null;
   $('pTopo').innerHTML = `<h2><span class="sem ${s.cor}"></span>${esc(p.nome)} <span class="small">${esc(p.status || '')}${p.gerente ? ' · ' + esc(p.gerente) : ''}</span>
-      <span style="flex:1"></span><button class="edit" data-proj-edit="${esc(p.id || '')}">Editar projeto</button><button class="pri edit" id="btnAcaoProj">+ Nova ação</button></h2>
+      <span style="flex:1"></span>${ehDono() ? `<button data-proj-edit="${esc(p.id || '')}">Editar projeto</button>` : `<button id="btnRelProj">${IC('doc')}Gerar relatório</button>`}<button class="pri edit" id="btnAcaoProj">+ Nova ação</button></h2>
     <div class="lin2"><span>Executado</span>${barra(v.av, 'var(--turq)')}<b>${Math.round(v.av*100)}%</b></div>
     ${tempo !== null ? `<div class="lin2"><span>Prazo decorrido</span>${barra(tempo, 'var(--ini)')}<b>${Math.round(tempo*100)}%</b></div>` : ''}
     <div class="small" style="margin-top:8px">${v.c} de ${v.t} ações concluídas${v.prev ? ` · financeiro ${brl(v.real)} de ${brl(v.prev)}` : ''}${di ? ` · ${fd(p.inicio)} a ${fd(p.fim)}` : ''}</div>`;
@@ -1012,6 +1050,8 @@ function renderProjeto() {
   const lim = new Date(HOJE); lim.setDate(lim.getDate() - 30);
   const cc = A.filter(a => a.status === 'Concluída' && pd(a.concluida_em) && pd(a.concluida_em) >= lim).sort((a,b) => String(b.concluida_em).localeCompare(String(a.concluida_em)));
   $('pConc').innerHTML = cc.map(a => item(a, 'em ' + fd(a.concluida_em))).join('') || vazio('Nada concluído nos últimos 30 dias.');
+  { const H = (DB.Historico || []).filter(h => h.projeto === projAtual).slice(0, 8); $('boxHist').classList.toggle('oculto', !H.length); $('pHist').innerHTML = H.map(h => linhaHist(h, true)).join(''); }
+  if ($('btnRelProj')) $('btnRelProj').onclick = () => $('btnRelatorio').click();
   opcoes($('gProj'), [projAtual]); $('gProj').value = projAtual;
   renderGantt();
 }
@@ -1038,7 +1078,7 @@ function renderReuniao() {
       <div class="box"><h2>Vence nos próximos 7 dias</h2>${ven.map(a => item(a, fd(a.vigente) + (a.bloqueada ? ' · aguardando ' + esc(a.pendentes.join(', ')) : ''))).join('') || vazio('Nada vence esta semana.')}</div>
       <div class="box"><h2 class="h-ok">Concluído na última semana</h2>${con.map(a => item(a, 'em ' + fd(a.concluida_em))).join('') || vazio('Nada concluído na última semana.')}</div>
     </div>
-    <p class="fixa edit"><button class="pri edit" id="rNova">+ Encaminhamento</button><button class="edit" id="rAta">Anotações de hoje</button><button class="edit fim" id="rFim">${IC('env')}Encerrar e enviar relatório</button></p>
+    <p class="fixa edit"><button class="pri edit" id="rNova">+ Encaminhamento</button><button class="edit" id="rAta">Anotações de hoje</button><button class="dono fim" id="rFim">${IC('env')}Encerrar e enviar relatório</button></p>
     <div class="box"><h2>Últimas reuniões</h2>${ult.map(x => `<div class="li" data-reu="${esc(x.id)}"><b>${fd(x.data)}</b> · ${esc(x.assunto)}<span class="small ata">${esc(x.ata || 'Sem anotações')}</span>${x.relatorio_em ? `<span class="small env">${IC('ok')} Relatório enviado em ${esc(x.relatorio_em)}</span>` : ''}</div>`).join('') || vazio('Nenhuma reunião registrada.')}</div>`;
   $('rNova').onclick = () => { abrirAcao(''); $('a_projeto').value = p.nome; montarDeps('', p.nome, []); };
   const hoje = DB.Reunioes.filter(x => x.projeto === p.nome && x.data === iso(HOJE)).sort(reuOrd).pop();
@@ -1057,7 +1097,7 @@ document.addEventListener('keydown', e => { if ($('t-reuniao').classList.contain
 $('btnVoltar').onclick = () => irPara('projetos');
 // ---------- relatório ----------
 $('btnRelatorio').onclick = () => {
-  const emp = cfg('empresa') || 'Empresa', logo = cfg('logo_url') || new URL('logo.svg', location.href).href, P = DB.Projetos.filter(noAno);
+  const mc = marca(), emp = mc ? mc.nome : cfg('empresa') || 'Empresa', logo = mc ? new URL(mc.logo, location.href).href : cfg('logo_url') || new URL('logo.svg', location.href).href, c1 = mc ? mc.cor : '#163653', c2 = mc ? mc.cor2 : '#159DAD', P = DB.Projetos.filter(noAno);
   const atr = X.filter(a => a.atrasada).sort((a,b) => b.diasAtraso - a.diasAtraso);
   const lim = new Date(HOJE); lim.setDate(lim.getDate() + 30);
   const prox = X.filter(a => a.aberta && !a.atrasada && a.vigente && pd(a.vigente) <= lim).sort((a,b) => String(a.vigente).localeCompare(String(b.vigente)));
@@ -1067,9 +1107,9 @@ $('btnRelatorio').onclick = () => {
       <td class="n">${Math.round(v.av*100)}%</td><td class="n">${v.at || '—'}</td></tr>`; };
   const tab = (cab, linhas, vazio) => linhas.length ? `<table><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr>${linhas.join('')}</table>` : `<p class="v">${vazio}</p>`;
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório ${esc(emp)} ${fd(iso(HOJE))}</title><style>
-    body{font-family:Arial,sans-serif;color:#1f2a37;margin:32px;font-size:12px}header{display:flex;align-items:center;gap:16px;border-bottom:3px solid #159DAD;padding-bottom:12px;margin-bottom:18px}
-    header img{height:56px}h1{font-size:20px;color:#163653;margin:0}h2{font-size:14px;color:#163653;margin:22px 0 8px;border-left:4px solid #159DAD;padding-left:8px}
-    .k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.k div{border:1px solid #e9e1d3;border-radius:12px;padding:10px}.k b{display:block;font-size:18px;color:#163653}.k span{color:#6b6458;font-size:11px}
+    body{font-family:Arial,sans-serif;color:#1f2a37;margin:32px;font-size:12px}header{display:flex;align-items:center;gap:16px;border-bottom:3px solid ${c2};padding-bottom:12px;margin-bottom:18px}
+    header img{height:${mc ? 36 : 56}px}h1{font-size:20px;color:${c1};margin:0}h2{font-size:14px;color:${c1};margin:22px 0 8px;border-left:4px solid ${c2};padding-left:8px}
+    .k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.k div{border:1px solid #e9e1d3;border-radius:12px;padding:10px}.k b{display:block;font-size:18px;color:${c1}}.k span{color:#6b6458;font-size:11px}
     table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;color:#6b6458;border-bottom:2px solid #e9e1d3;padding:6px}td{padding:6px;border-bottom:1px solid #eee;vertical-align:top}
     td.n{white-space:nowrap}small{color:#6b6458}.d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.d.vermelho{background:#d92d20}.d.amarelo{background:#eab308}.d.verde{background:#1a9b5b}
     .r{color:#d92d20;font-weight:bold}.v{color:#6b6458}footer{margin-top:28px;color:#6b6458;font-size:10px;border-top:1px solid #e9e1d3;padding-top:8px}
@@ -1135,7 +1175,7 @@ function renderProjetos() {
 const KC = ['id','nome','contato','telefone','email','sistema','situacao','valor_implantacao','mensalidade','dia_vencimento','inicio','observacao'];
 function renderClientes() {
   const C = DB.Clientes || [], at = C.filter(c => ['Contratado','Em manutenção'].includes(c.situacao)), pr = C.filter(c => ['Conversa','Proposta'].includes(c.situacao)), soma = (L, k) => L.reduce((t, c) => t + num(c[k]), 0);
-  $('abaCli').classList.toggle('oculto', !podeEditar());
+  $('abaCli').classList.toggle('oculto', !ehDono());
   $('kpiCli').innerHTML = [['Clientes ativos', at.length, `${pr.length} em conversa ou proposta`], ['Mensalidades', brl(soma(at, 'mensalidade')), 'por mês, clientes ativos'], ['Implantações', brl(soma(at, 'valor_implantacao')), 'contratadas'], ['Em proposta', brl(soma(pr, 'valor_implantacao')), 'em implantação, se fecharem']].map(([l,n,t], i) => `<div class="kp"><div class="l">${IC(['clientes','reuniao','impl','doc'][i])}${l}</div><div class="n">${n}</div><div class="s">${t}</div></div>`).join('');
   const v = x => x === '' || x === undefined ? '—' : brl(num(x));
   $('tabCli').innerHTML = C.length ? '<table><tr><th>Cliente</th><th>Sistema</th><th>Situação</th><th class="num">Implantação</th><th class="num">Mensalidade</th><th>Vencimento</th></tr>' + C.map(c => `<tr class="click" data-cli="${esc(c.id)}"><td>${esc(c.nome)}<br>${c.contato ? `<span class="pr" style="margin-top:3px">${avatar(c.contato)}${esc(c.contato)}</span>` : ""}</td><td>${esc(c.sistema)}</td><td><span class="st" style="${PASTEL[c.situacao] || PASTEL['Conversa']}">${esc(c.situacao)}</span></td><td class="num">${v(c.valor_implantacao)}</td><td class="num">${v(c.mensalidade)}</td><td>${c.dia_vencimento ? 'dia ' + esc(c.dia_vencimento) : '—'}</td></tr>`).join('') + '</table>' : '<div class="vazio">Nenhum cliente cadastrado.</div>';
@@ -1163,7 +1203,7 @@ function montarDeps(id, proj, marcados) {
   $('a_libera').textContent = a && a.libera.length ? 'Esta ação libera: ' + a.libera.map(l => l + ' — ' + (X.find(b => b.id === l) || {}).acao).join('; ') : '';
 }
 function abrirAcao(id) {
-  const a = X.find(x => x.id === id) || {status:'Não iniciada', projeto: $('fProj').value, responsavel: $('fResp').value, fase: $('fFase').value, inicio: iso(HOJE), deps: [], av: 0};
+  const a = X.find(x => x.id === id) || {status:'Não iniciada', projeto: $('fProj').value || projAcesso, responsavel: $('fResp').value, fase: $('fFase').value, inicio: iso(HOJE), deps: [], av: 0};
   opcoesFase($('a_fase'), a.projeto, 'Selecione…');
   ['id','acao','responsavel','projeto','fase','status','inicio','prazo','novo_prazo','concluida_em','contramedida','orcamento_previsto','orcamento_realizado','observacao']
     .forEach(c => $('a_' + c).value = a[c] || '');
@@ -1172,6 +1212,7 @@ function abrirAcao(id) {
   opcoes($('a_urgencia'), URG, a.urgSug ? `Automática (sugere: ${a.urgSug})` : 'Automática');
   $('a_urgencia').value = URG.includes(a.urgencia) ? a.urgencia : '';
   montarDeps(a.id || '', a.projeto, a.deps || []);
+  histRegistro('a_hist', id);
   $('mAcaoTit').textContent = id ? `Ação ${id}` : 'Nova ação';
   $('btnExcluirAcao').style.display = id ? '' : 'none';
   $('btnReabrir').style.display = id && !abertos(a) ? '' : 'none';
@@ -1296,7 +1337,7 @@ function renderImpl() {
 }
 let pagina = 'projetos';
 const PAG = {projetos:['Visão Geral','Acompanhe a execução, os prazos e os resultados dos seus projetos.'], projeto:['','Gestão de Projetos'], reuniao:['Reuniões','Conduza a reunião de cada projeto e registre o que foi decidido.'], acoes:['Ações','Escolha um projeto para ver as ações dele.'], clientes:['Clientes','Contratos, mensalidades e propostas em negociação.'], implantacao:['Implantação','Siga as etapas para deixar o sistema pronto para uso.'], config:['Configurações','Dados da empresa, e-mail diário e equipe.']};
-function tituloPagina(t) { if (t) pagina = t; const [n, d] = PAG[pagina]; $('pgNome').textContent = pagina === 'projeto' ? projAtual : n; $('pgSub').textContent = d; }
+function tituloPagina(t) { if (t) pagina = t; const [n, d] = PAG[pagina]; const m = projAcesso && marca(); $('pgNome').textContent = pagina === 'projeto' ? (m ? m.nome : projAtual) : n; $('pgSub').textContent = m ? {projeto:'Acompanhe a execução e os prazos do projeto.', reuniao:'Conduza a reunião e registre o que foi decidido.', acoes:'Crie, atualize e acompanhe as ações do projeto.'}[pagina] || d : d; }
 $('btnMenu').onclick = () => $('btnMenu').setAttribute('aria-expanded', document.body.classList.toggle('menu'));
 $('veu').onclick = () => { document.body.classList.remove('menu'); $('btnMenu').setAttribute('aria-expanded', 'false'); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('veu').onclick(); });
@@ -1304,6 +1345,7 @@ function recolher(v) { document.body.classList.toggle('mini', v); $('btnRecolher
 $('btnRecolher').onclick = () => { const v = !document.body.classList.contains('mini'); recolher(v); try { localStorage.setItem('gpMenu', v ? '1' : ''); } catch {} };
 try { recolher(!!localStorage.getItem('gpMenu')); } catch {}
 function irPara(t) {
+  if (t === 'projetos' && projAcesso) { projAtual = projAcesso; t = 'projeto'; if (DB.Projetos.length) renderProjeto(); }
   document.querySelectorAll('#abas button').forEach(x => x.classList.toggle('on', x.dataset.t === t || (t === 'projeto' && x.dataset.t === 'projetos')));
   if (t === 'config') preencherConfig();
   tituloPagina(t); document.body.classList.remove('menu'); $('btnMenu').setAttribute('aria-expanded', 'false');
@@ -1325,6 +1367,7 @@ function renderChips() {
 function demoDados() { return {"Config": [{"chave": "empresa", "valor": "A GestãoPro", "descricao": "Nome exibido no topo do painel"}, {"chave": "titulo", "valor": "Gestão dos Projetos", "descricao": "Subtítulo ao lado do nome"}, {"chave": "logo_url", "valor": "", "descricao": "Link público da imagem do logo"}, {"chave": "hora_email", "valor": "06:00", "descricao": "Horário do e-mail diário"}, {"chave": "link_painel", "valor": "", "descricao": "Endereço do painel, usado nos e-mails"}], "Projetos": [{"id": "P1", "nome": "Projeto exemplo", "gerente": "Ana", "inicio": "", "fim": "", "status": "Em andamento", "cliente": ""}], "Acoes": [{"id": "A1", "acao": "Ação de exemplo", "responsavel": "Ana", "projeto": "Projeto exemplo", "fase": "Definição", "inicio": "", "prazo": "", "contramedida": "", "novo_prazo": "", "status": "Não iniciada", "avanco_fisico": "", "orcamento_previsto": "", "orcamento_realizado": "", "urgencia": "", "depende_de": "", "concluida_em": "", "tipo": "Tarefa", "observacao": ""}], "Responsaveis": [{"nome": "Ana", "email": "", "area": ""}], "Reunioes": [], "Clientes": []}; }
 
 try { senha = DEMO ? '' : (localStorage.getItem('gpSenha') || ''); nomeAcesso = localStorage.getItem('gpNome') || ''; } catch {}
+aplicarMarca(document.documentElement.dataset.marca);
 carregar();
 </script>
 </body>
