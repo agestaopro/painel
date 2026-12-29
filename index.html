@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A GestãoPro Governança e Rotina</title>
 <link rel="icon" href="icone.svg">
-<script>if(/[?&]lumia\b/.test(location.search))location.replace("lumia/sistema/")</script>
+<script>if(/[?&]lumia\b/.test(location.search))location.replace("lumia/")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;600;700&display=swap">
 <style>
 :root{/* Paleta da marca — troque aqui pelas cores oficiais */
@@ -685,7 +685,7 @@ async function falar(url, o) {
   const antigo = versaoSc < 5 && !['ler','verificar','relatorio','aviso'].includes(q.op), falta = {ok:false, erro:'Falta atualizar o script da planilha para gravar decisões e acordos.'};
   if (antigo && (q.aba === 'Registros' || (q.itens || []).some(i => i.aba === 'Registros'))) return sai(falta);
   const j = await manda(q); if (!j.ok) return sai(j);
-  if (j.projeto === 'Lumia' && j.nivel !== 'editar') { try { localStorage.setItem('lumiaSenha', q.senha); localStorage.setItem('lumiaNome', j.nome || nomeAcesso || $('lNome').value.trim()); localStorage.removeItem('gpSenha'); } catch {} location.replace('lumia/sistema/'); return new Promise(() => {}); }
+  if (j.projeto === 'Lumia' && j.nivel !== 'editar') { try { localStorage.setItem('lumiaSenha', q.senha); localStorage.setItem('lumiaNome', j.nome || nomeAcesso || $('lNome').value.trim()); localStorage.removeItem('gpSenha'); } catch {} location.replace('lumia/'); return new Promise(() => {}); }
   versaoSc = j.versao || 0; j.versao = versaoSc >= 5 ? versaoSc : 2;
   if (j.data && j.data.Config) j.data.Config = [...j.data.Config.filter(c => c.chave !== 'implantacao'), {chave:'implantacao', valor:'concluida'}];
   return sai(j);
