@@ -422,6 +422,7 @@ button.pri,button.pri:hover{background:var(--azul2);border-color:var(--azul2)}bu
 .pi{display:flex!important;flex-direction:row!important;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--bd);font-size:15px!important;font-weight:500!important;color:var(--tx)!important}.pi input{width:22px!important;height:22px;flex:none;margin-top:1px;min-width:0!important}.pi small{display:block;color:var(--mut);font-weight:400;margin-top:2px}#rnCorpo .maisp{display:flex;gap:8px;margin-top:12px}#rnCorpo .maisp input,#rnCorpo .maisp select{flex:1;min-width:0;width:100%}.fimr{margin:20px 0 70px}.fimr .pri{flex:1;min-height:52px}
 .curso{background:#092B50;color:#fff;border-radius:10px;padding:14px 18px}.curso b{display:block;font:700 17px Sora,sans-serif}.curso span{color:#D5DFEA;font-size:14px}.mx .flx::after{content:"Atualizada";display:inline-block;font-size:12px;font-weight:650;background:#E2F3EE;color:#17604D;border-radius:5px;padding:2px 7px;margin-left:8px}.lv{padding:13px 0}#rnNota{width:100%}
 .agb{margin-bottom:4px}.ev1,.ev1:hover{display:flex;gap:14px;width:100%;height:auto;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;padding:12px 0;font-weight:400;justify-content:flex-start;align-items:flex-start;white-space:normal}.ev1:last-child{border:0}.ev1 b{flex:0 0 62px;color:#1D5C99}.ev1 span{font-size:16px}.ev1 small{display:block;color:var(--mut);font-size:14px}
+.dica{color:var(--mut);font-size:14px;margin:12px 2px 0}.flt{position:relative;padding-right:92px!important}.at1{position:absolute;right:0;top:13px;font-size:13px;font-weight:600;color:#1D5C99;border:1px solid #BDD0E4;border-radius:7px;padding:5px 9px;background:#fff}
 .dct{display:flex;gap:6px;margin-bottom:12px}.dct button{flex:1}.dct .on,.dct .on:hover{background:#092B50;color:#fff}.papel .pre{white-space:pre-line}
 @media(max-width:700px){.ds1{grid-template-columns:1fr 1fr}.an1{grid-column:1/-1}.an1 svg{width:116px}.ds2{grid-template-columns:1fr}.ds3{grid-template-columns:1fr}}
 .desf{position:fixed;left:16px;bottom:84px;z-index:30;background:#092B50;color:#fff;border-radius:9px;padding:6px 8px 6px 16px;display:flex;gap:12px;align-items:center}.desf.oculto{display:none}.desf button,.desf button:hover{background:none;border:0;color:#F5B91B}
@@ -1848,7 +1849,7 @@ const deFase = n => X.filter(a => a.projeto === n && a.status !== 'Cancelada');
 const reuHoje = () => (emCurso() || {}).id || '';
 function linhaFase(a) {
   const ab = abertaF === a.id, dec = ehDec(a), fim = a.status === 'Concluída', q = fim ? (a.concluida_em ? 'Concluída em ' + fd(a.concluida_em) : 'Concluída') : a.atrasada ? `<b class="r">${pl(a.diasAtraso, 'dia', 'dias')} de atraso</b>` : a.vigente ? (a.ate <= 7 ? `<b class="a">${a.ate === 0 ? 'Vence hoje' : a.ate === 1 ? 'Vence amanhã' : 'Vence em ' + a.ate + ' dias'}</b>` : 'Até ' + fd(a.vigente)) : 'Sem prazo';
-  return `<div class="fl1 ${fim ? 'fim' : ''} ${ab ? 'ab' : ''}"><button class="flt" data-fl="${esc(a.id)}" aria-expanded="${ab}"><span class="flx">${cod(a.id)}${dec ? '<em>Decidir</em>' : ''}${esc(maiuscula(a.acao))}</span><small>${[q, a.status === 'Em andamento' ? '<b class="n">Andando</b>' : '', a.responsavel ? esc(a.responsavel) : '<b class="r">Sem responsável</b>'].filter(Boolean).join(' · ')}</small>${!ab && a.contramedida ? `<small class="nt">${esc(a.contramedida)}</small>` : ''}</button>
+  return `<div class="fl1 ${fim ? 'fim' : ''} ${ab ? 'ab' : ''}"><button class="flt" data-fl="${esc(a.id)}" aria-expanded="${ab}"><span class="flx">${cod(a.id)}${dec ? '<em>Decidir</em>' : ''}${esc(maiuscula(a.acao))}</span><small>${[q, a.status === 'Em andamento' ? '<b class="n">Andando</b>' : '', a.responsavel ? esc(a.responsavel) : '<b class="r">Sem responsável</b>'].filter(Boolean).join(' · ')}</small>${podeEditar() && !fim ? `<span class="at1">${ab ? 'Fechar' : 'Atualizar'}</span>` : ''}${!ab && a.contramedida ? `<small class="nt">${esc(a.contramedida)}</small>` : ''}</button>
     ${ab ? `<div class="fla">${regs().filter(r => r.motivo && r.motivo === a.acao).map(r => `<p><b>Decidido:</b> ${esc(r.texto)}</p>`).join('')}${a.observacao ? `<p>${esc(a.observacao)}</p>` : ''}
       <div class="sit" role="group" aria-label="Situação">${[['Não iniciada','Não começou'],['Em andamento','Andando'],['Concluída','Feita']].map(([v, n]) => `<button class="${a.status === v ? 'on' : ''}" data-fst="${v}" data-id="${esc(a.id)}" aria-pressed="${a.status === v}" ${podeEditar() ? '' : 'disabled'}>${n}</button>`).join('')}</div>
       <div class="flp"><label>Como está?<textarea id="flNota" rows="2" maxlength="1000" placeholder="${dec ? 'Escreva o que foi decidido' : 'O que falta, o que foi combinado'}">${esc(a.contramedida || '')}</textarea></label><label>Prazo<input type="date" id="flData" value="${esc(a.vigente || '')}"></label></div>
@@ -1897,6 +1898,7 @@ const tratadosDe = r => { const A = andouEm(r.data), T = linhas(r.tratados || r.
 const ideia = a => a.fase === 'Novas implementações';
 const agoraHM = () => new Date().toTimeString().slice(0, 5);
 const diaSem = s => pd(s).toLocaleDateString('pt-BR', {weekday:'long'}).replace(/^./, c => c.toUpperCase());
+let rnFase = '';
 let vModo = '', prep = null, notaReu = null, docId = '', docTipo = 'ata';
 function renderTela() {
   if (!DB.Projetos.length) return; ['dsCorpo','fsTopo','fsLista','rnCorpo','agCorpo'].forEach(i => $(i).innerHTML = '');
@@ -1924,7 +1926,7 @@ function urgentes() { const px = DB.Reunioes.filter(r => r.data > iso(HOJE) && /
 function renderReun() {
   const c = emCurso(), H = iso(HOJE); if (c) return renderCurso(c); if (prep) return renderPrep();
   const {at, de} = urgentes(), F = DB.Reunioes.filter(r => horaReu(r).fim || (r.data <= H && (r.tratados || r.ata))).sort(reuOrd).reverse();
-  $('rnCorpo').innerHTML = `<button class="pri edit inir" data-rn="ini">INICIAR REUNIÃO</button>
+  $('rnCorpo').innerHTML = `<button class="pri edit inir" data-rn="ini">INICIAR REUNIÃO</button><p class="dica">Ou toque em uma ação para atualizar agora, sem reunião.</p>
     ${at.length ? `<h2 class="hh r">Vencidas<span>${at.length}</span></h2><div class="box ls">${at.map(linhaFase).join('')}</div>` : ''}${de.length ? `<h2 class="hh a">Precisam de decisão<span>${de.length}</span></h2><div class="box ls">${de.map(linhaFase).join('')}</div>` : ''}${at.length + de.length ? '' : '<div class="box okb">Nada vencido e nenhuma decisão urgente.</div>'}
     ${F.length ? `<h2 class="hh">Reuniões realizadas</h2><div class="box ls">${F.map(r => `<div class="rz"><div><b>${fd(r.data)}</b><small>${esc(r.assunto)}</small></div><button data-doc="${esc(r.id)}|rel">Relatório</button><button data-doc="${esc(r.id)}|ata">Ata</button></div>`).join('')}</div>` : ''}`;
 }
@@ -1941,8 +1943,9 @@ function renderCurso(r) {
   const h = horaReu(r), M = mexidas(r), P = pautaIds(r), L = P.map(i => X.find(a => a.id === i)).filter(Boolean), O = [...M.keys()].filter(i => !P.includes(i)).map(i => X.find(a => a.id === i)).filter(Boolean), ln = a => linhaFase(a).replace('class="fl1', `class="fl1 ${M.has(a.id) ? 'mx' : ''}`);
   if (notaReu === null) notaReu = r.ata || '';
   $('rnCorpo').innerHTML = `<div class="curso"><b>Reunião em andamento</b><span>Desde ${h.ini}${r.data === iso(HOJE) ? '' : ' de ' + fd(r.data)} · ${esc(r.participantes || 'sem participantes')}</span></div>
-    <h2 class="hh">Em discussão<span>${P.filter(i => M.has(i)).length} de ${L.length} atualizadas</span></h2><div class="box ls">${L.map(ln).join('') || '<p class="small">Nenhuma ação na lista.</p>'}${pautaLivre(r).map(t => `<div class="fl1 lv">${esc(t)}</div>`).join('')}</div>
+    ${podeEditar() ? '<p class="dica">Toque em uma ação para dizer como ela está. O que você salvar entra no relatório e na ata.</p>' : ''}<h2 class="hh">Em discussão<span>${P.filter(i => M.has(i)).length} de ${L.length} atualizadas</span></h2><div class="box ls">${L.map(ln).join('') || '<p class="small">Nenhuma ação na lista.</p>'}${pautaLivre(r).map(t => `<div class="fl1 lv">${esc(t)}</div>`).join('')}</div>
     ${O.length ? `<h2 class="hh">Também atualizadas nesta reunião</h2><div class="box ls">${O.map(ln).join('')}</div>` : ''}
+    <h2 class="hh">Abrir outras ações</h2><div class="pes">${DB.Projetos.map(p => `<button class="${rnFase === p.nome ? 'on' : ''}" data-rnf="${esc(p.nome)}" aria-expanded="${rnFase === p.nome}">${esc(p.nome)}</button>`).join('')}</div>${rnFase ? `<div class="box ls">${deFase(rnFase).filter(a => a.aberta && !P.includes(a.id) && !M.has(a.id)).sort((a, b) => String(a.vigente || '9').localeCompare(String(b.vigente || '9'))).map(ln).join('') || '<p class="small">Todas já estão na lista acima.</p>'}</div>` : ''}
     <h2 class="hh">Anotações</h2><textarea id="rnNota" rows="4" maxlength="20000" aria-label="Anotações" placeholder="O que foi conversado e não está em nenhuma ação" ${podeEditar() ? '' : 'readonly'}>${esc(notaReu)}</textarea>
     <div class="flb fimr edit"><button data-rn="acao">+ Ação</button><button class="pri" data-rn="fim">Encerrar e gerar relatório</button></div>`;
   $('rnNota').oninput = e => notaReu = e.target.value;
@@ -2002,10 +2005,11 @@ function entenderAg(txt) {
 const exAcao = $('vEx').innerHTML;
 function abrirVozAg() { abrirVoz(); vModo = 'ag'; $('mVoz').querySelector('h3').textContent = 'Falar um compromisso'; $('vEx').innerHTML = 'Exemplo: “Reunião com o cliente na quinta às três da tarde.”'; if (SR) dizer('Toque e fale', 'Diga o que é, o dia e a hora.'); }
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-irfase],[data-rn],[data-pg],[data-pi],[data-pl],[data-doc],[data-comp],[data-falarag]'); if (!t) return; const d = t.dataset;
+  const t = e.target.closest('[data-irfase],[data-rn],[data-pg],[data-pi],[data-pl],[data-doc],[data-comp],[data-falarag],[data-rnf]'); if (!t) return; const d = t.dataset;
   if (d.irfase) { faseSel = d.irfase; pesSel = abertaF = ''; return irPara('fases'); }
   if (d.pg) { prep.gente.has(d.pg) ? prep.gente.delete(d.pg) : prep.gente.add(d.pg); return renderTela(); }
   if (d.pi) return void (t.checked ? prep.fora.delete(d.pi) : prep.fora.add(d.pi)); if (d.pl) { prep.livres.splice(+d.pl, 1); return renderTela(); }
+  if (d.rnf) { rnFase = rnFase === d.rnf ? '' : d.rnf; abertaF = ''; return renderTela(); }
   if (d.doc) return abrirDoc(...d.doc.split('|')); if (d.falarag !== undefined) return abrirVozAg(); if (d.comp !== undefined) return abrirComp(DB.Reunioes.find(r => r.id === d.comp) || {});
   if (d.rn === 'ini') return iniciarPrep(); if (d.rn === 'cancela') { prep = null; return renderTela(); }
   if (d.rn === 'gente') { const n = $('pgNovo').value.replace(/[,;]+/g, ' ').trim(); if (n) prep.gente.add(n); return renderTela(); }
