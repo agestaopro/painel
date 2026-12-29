@@ -672,7 +672,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzWVQn5wlrtaBpLU18Z1A3K
 
 const STATUS = ['Não iniciada', 'Em andamento', 'Concluída', 'Cancelada'];
 // ---------- fases de cada projeto ----------
-const FASES_LUMIA = ['1.1 Definições e marca','1.2 Mapeamento','1.3 Cadastro e validação','1.4 Lu da Lumia','1.5 Parcerias e acessos','2.1 Testes técnicos','2.2 Teste com famílias reais','2.3 Resultado do piloto','3.1 Acompanhamento depois da entrega','3.2 Banheiro, fossa e reuso','3.3 Aviso de falta de água','3.4 Outras ideias'];
+const FASES_LUMIA = ['1.1 Definições e marca','1.2 Mapeamento','1.3 Cadastro e validação','1.4 Lu da Lumia','1.5 Parcerias e acessos','1.6 Outras ações','2.1 Testes técnicos','2.2 Teste com famílias reais','2.3 Resultado do piloto','2.4 Outras ações','3.1 Acompanhamento depois da entrega','3.2 Banheiro, fossa e reuso','3.3 Aviso de falta de água','3.4 Outras ideias'];
 const FASES_GERAL = ['Definição','Construção','Dados e acessos','Testes','Entrega'];
 const FASES = [...FASES_GERAL, ...FASES_LUMIA];
 const fasesDe = p => p === 'Lumia' ? FASES_LUMIA : FASES_GERAL;
@@ -1558,7 +1558,7 @@ function abrirAta(id) {
     <dl><dt>Reunião</dt><dd>${esc(r.assunto)}</dd><dt>Data e hora</dt><dd>${fd(r.data)}${r.hora ? ', ' + esc(r.hora) : ''}</dd><dt>Local</dt><dd>${esc(r.local || 'A confirmar')}</dd><dt>Participantes</dt><dd>${esc(P.join(', ') || 'A confirmar')}</dd></dl>
     <h3>Assuntos tratados</h3>${linhas(r.tratados || r.pauta).length ? `<ul>${linhas(r.tratados || r.pauta).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.ata ? `<p style="margin-top:8px">${esc(r.ata)}</p>` : ''}<h3>Decisões</h3>${ul('Decisão')}<h3>Acordos</h3>${ul('Acordo')}
     <h3>Ações definidas</h3>${A.length ? `<table><tr><th>Ação</th><th>Responsável</th><th>Prazo</th></tr>${A.map(a => `<tr><td>${esc(a.id)}. ${esc(a.acao)}</td><td>${esc(a.responsavel)}</td><td>${fd(a.novo_prazo || a.prazo)}</td></tr>`).join('')}</table>` : '<p>Nenhuma ação definida.</p>'}
-    <div class="as">${P.map(n => `<div>${esc(n)}</div>`).join('')}</div><footer>INVESTIMENTOS SOFISTICADOS</footer></div>`;
+    <div class="as">${P.map(n => `<div>${esc(n)}</div>`).join('')}</div><footer>A GestãoPro</footer></div>`;
   $('mAta').classList.add('on'); $('papel').scrollTop = 0;
 }
 $('btnAtaEdit').onclick = () => { fechar(); rmId = ataId; renderReunioes(); atualizarModo(); irPara('reuniao'); };
