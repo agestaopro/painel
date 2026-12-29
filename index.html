@@ -1492,7 +1492,7 @@ $('rgTipo').onclick = e => { const b = e.target.closest('button'); if (b) { regT
 // ---------- reuniões e atas ----------
 let rmId = '', presT = 0;
 const reuAtual = () => { const L = [...DB.Reunioes].filter(x => x.data).sort(reuOrd), H = iso(HOJE); return L.find(x => x.id === rmId) || L.find(x => x.data >= H) || L.at(-1); };
-const linhas = s => String(s || '').split('\n').map(x => x.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean);
+const linhas = s => String(s || '').split('\n').map(x => x.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(x => x && !/^\[(início|fim) /.test(x));
 const NCRIT = 5;
 const feitasEt = p => new Set(String(p.etapas || '').split(',').map(Number).filter(Boolean));
 const puladas = p => { const F = feitasEt(p), m = Math.max(0, ...F); return (DB.Fluxo || []).filter(e => e.n < m && !F.has(e.n)); };
