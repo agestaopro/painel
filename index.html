@@ -1423,7 +1423,7 @@ async function enviarLote(itens) {
 const SREG = ['Em vigor', 'Em andamento', 'Cumprido', 'Revisto'];
 Object.assign(PASTEL, {'Em vigor':'background:#E3F3F5;color:#0E6C78','Cumprido':'background:#E2F3EE;color:#17604D','Revisto':'background:#EDF1F4;color:#48596A'});
 const quando = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : `em ${n} dias`;
-const regs = () => [...(DB.Registros || [])].sort((a,b) => String(b.data).localeCompare(String(a.data)));
+const regs = () => (DB.Registros || []).filter(r => r.tipo !== 'Etapa' && r.tipo !== 'Município').sort((a,b) => String(b.data).localeCompare(String(a.data)));
 const btPend = i => i.dec ? `<button class="edit" data-decidir="${esc(i.dec)}">Decidir</button>` : i.acao ? `<button data-acao="${esc(i.acao)}">Abrir</button>` : i.reg ? `<button data-reg="${esc(i.reg)}">Abrir</button>` : `<button data-proj="${esc(i.proj)}">Abrir</button>`;
 let hOff = 0;
 // recado bem-humorado conforme a quantidade de ações em aberto (só na tela, não vai para ata nem e-mail)
