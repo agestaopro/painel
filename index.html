@@ -674,8 +674,9 @@ const STATUS = ['Não iniciada', 'Em andamento', 'Concluída', 'Cancelada'];
 // ---------- fases de cada projeto ----------
 const FASES_LUMIA = ['1.1 Definições e marca','1.2 Mapeamento','1.3 Cadastro e validação','1.4 Lu da Lumia','1.5 Parcerias e acessos','1.6 Outras ações','2.1 Testes técnicos','2.2 Teste com famílias reais','2.3 Resultado do piloto','2.4 Outras ações','3.1 Acompanhamento depois da entrega','3.2 Banheiro, fossa e reuso','3.3 Aviso de falta de água','3.4 Outras ideias'];
 const FASES_GERAL = ['Definição','Construção','Dados e acessos','Testes','Entrega'];
-const FASES = [...FASES_GERAL, ...FASES_LUMIA];
-const fasesDe = p => p === 'Lumia' ? FASES_LUMIA : FASES_GERAL;
+const FASES_PSI = ['Relatórios e documentos','Resolver urgente'];
+const FASES = [...FASES_GERAL, ...FASES_PSI, ...FASES_LUMIA];
+const fasesDe = p => p === 'Lumia' ? FASES_LUMIA : p === 'PSI' ? FASES_PSI : FASES_GERAL;
 const futura = a => a.projeto === 'Lumia' && /^3\./.test(a.fase || ''); // ideias para depois: fora da pauta
 let versaoSc = 0;
 // quem tem acesso só à Lumia usa a tela da Lumia
@@ -1780,7 +1781,7 @@ async function executar(c) {
 async function salvarVoz() {
   for (const a of RAS) { if (!a.acao.trim()) return toast('Escreva a ação'); if (!a.responsavel) return toast('Escolha o responsável'); if (!a.projeto) return toast('Escolha o projeto'); if (!a.prazo) return toast('Escolha o prazo'); }
   const L = [...RAS], antes = new Set(DB.Acoes.map(x => x.id));
-  if (!await enviarLote(L.map(a => ({aba:'Acoes', registro:{id:'', acao:maiuscula(a.acao.trim()), responsavel:a.responsavel, projeto:a.projeto, fase:a.projeto === 'Lumia' ? '' : 'Construção', inicio:iso(HOJE) <= a.prazo ? iso(HOJE) : a.prazo, prazo:a.prazo, status:'Não iniciada', avanco_fisico:'0', tipo:'Tarefa', reuniao:vReu}})))) return resultado(false);
+  if (!await enviarLote(L.map(a => ({aba:'Acoes', registro:{id:'', acao:maiuscula(a.acao.trim()), responsavel:a.responsavel, projeto:a.projeto, fase:['Lumia','PSI'].includes(a.projeto) ? '' : 'Construção', inicio:iso(HOJE) <= a.prazo ? iso(HOJE) : a.prazo, prazo:a.prazo, status:'Não iniciada', avanco_fisico:'0', tipo:'Tarefa', reuniao:vReu}})))) return resultado(false);
   voltar = []; feitas = DB.Acoes.filter(x => !antes.has(x.id)).map(x => x.id);
   resultado(true, L);
 }
